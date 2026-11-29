@@ -606,7 +606,7 @@
   </header>
   <div class="layout">
     <aside class="sidebar">
-      <div class="sidebar-header"><h2 id="shellTripsHeading">Bucket List</h2></div>
+      <div class="sidebar-header" style="display:none"><h2 id="shellTripsHeading">Bucket List</h2></div>
       <div class="trip-list" id="tripList"></div>
     </aside>
     <main class="content"><div class="content-inner" id="content"></div></main>
@@ -7074,7 +7074,7 @@ function renderSidebar_EN(){
     return;
   }
   const sorted = [...state.trips].sort((a,b)=>(a.startDate||'9999').localeCompare(b.startDate||'9999'));
-  list.innerHTML = homeBaseHtml + navHtml + sorted.map(t=>{
+  list.innerHTML = homeBaseHtml + navHtml + '<div class="sidebar-header"><h2>Bucket List</h2></div>' + sorted.map(t=>{
     const st = tripStatus(t);
     return `<div class="trip-card ${ui.selectedTripId===t.id?'active':''}" onclick="selectTrip('${t.id}')">
       <div class="trip-card-top">
@@ -7131,7 +7131,7 @@ function renderSidebar_FR(){
     return;
   }
   const sorted = [...state.trips].sort((a,b)=>(a.startDate||'9999').localeCompare(b.startDate||'9999'));
-  list.innerHTML = homeBaseHtml + navHtml + sorted.map(t=>{
+  list.innerHTML = homeBaseHtml + navHtml + '<div class="sidebar-header"><h2>Liste de r\u00eaves</h2></div>' + sorted.map(t=>{
     const st = tripStatus(t);
     return `<div class="trip-card ${ui.selectedTripId===t.id?'active':''}" onclick="selectTrip('${t.id}')">
       <div class="trip-card-top">
