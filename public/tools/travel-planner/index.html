@@ -12,11 +12,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Travel Planner</title>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
 <style>
   :root[data-theme="light"]{
     --bg:#f3f6fb;
@@ -611,7 +606,7 @@
   </header>
   <div class="layout">
     <aside class="sidebar">
-      <div class="sidebar-header"><h2 id="shellTripsHeading">Trips</h2></div>
+      <div class="sidebar-header"><h2 id="shellTripsHeading">Bucket List</h2></div>
       <div class="trip-list" id="tripList"></div>
     </aside>
     <main class="content"><div class="content-inner" id="content"></div></main>
@@ -8730,8 +8725,8 @@ function render(){
 /* ---------------- Language switching ---------------- */
 function applyShellText(){
   const T = LANG==='fr'
-    ? { title:'Planificateur de voyage', tagline:'Vos voyages, itin\u00e9raires et r\u00e9servations, tous au m\u00eame endroit', darkMode:'Basculer le mode sombre', importBtn:'Importer', exportBtn:'Exporter', newTripBtn:'Nouveau voyage', tripsHeading:'Voyages' }
-    : { title:'Travel Planner', tagline:'Your trips, itineraries &amp; bookings in one place', darkMode:'Toggle dark mode', importBtn:'Import', exportBtn:'Export', newTripBtn:'New Trip', tripsHeading:'Trips' };
+    ? { title:'Planificateur de voyage', tagline:'Vos voyages, itin\u00e9raires et r\u00e9servations, tous au m\u00eame endroit', darkMode:'Basculer le mode sombre', importBtn:'Importer', exportBtn:'Exporter', newTripBtn:'Nouveau voyage', tripsHeading:'Liste de r\u00eaves' }
+    : { title:'Travel Planner', tagline:'Your trips, itineraries &amp; bookings in one place', darkMode:'Toggle dark mode', importBtn:'Import', exportBtn:'Export', newTripBtn:'New Trip', tripsHeading:'Bucket List' };
   const set = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
   set('shellTitle', T.title);
   set('shellTagline', T.tagline);
