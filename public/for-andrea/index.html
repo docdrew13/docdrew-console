@@ -541,6 +541,30 @@
   .log-add input{ flex:1; background:var(--panel-2); border:1px solid var(--grid-line); color:var(--text); border-radius:6px; padding:6px 8px; font-size:15px; min-width:0; }
   .log-add button{ flex:0 0 auto; background:var(--teal); color:var(--teal-ink); border:0; border-radius:6px; padding:0 12px; font-weight:700; font-size:15.5px; cursor:pointer; }
 
+  /* Per-note sharing (Notes panel): shared notes carry an amber edge + badge, like the shared panels */
+  .log-row.log-shared{ border-left:3px solid #ff9f1c; padding-left:8px; }
+  .log-top-l{ display:flex; align-items:baseline; gap:8px; min-width:0; flex-wrap:wrap; }
+  .log-top-r{ display:flex; align-items:baseline; gap:6px; flex:0 0 auto; }
+  .note-tag{ font-size:11px; font-weight:700; letter-spacing:0.02em; white-space:nowrap; background:#ff9f1c; color:#2a1700; padding:1px 7px; border-radius:10px; }
+  .note-sharebtn{ background:none; border:1px solid var(--grid-line); color:var(--text-dim); cursor:pointer; font-size:12.5px; font-weight:600; padding:1px 8px; border-radius:10px; white-space:nowrap; }
+  .note-sharebtn:hover{ color:var(--text); border-color:var(--text-dim); }
+  .note-sharebtn[aria-pressed="true"]{ border-color:#ff9f1c; color:var(--text); }
+  .note-sharebtn:disabled{ opacity:.5; cursor:default; }
+  .note-adds{ display:flex; flex-direction:column; gap:2px; margin:3px 0 0 6px; padding-left:8px; border-left:2px solid var(--grid-soft); }
+  .note-add-item{ font-size:14.5px; color:var(--text); line-height:1.25; }
+  .note-add-item small{ color:var(--text-dim); font-size:11.5px; margin-left:6px; white-space:nowrap; }
+  .note-add-row{ display:flex; gap:6px; margin-top:4px; }
+  .note-add-row input{ flex:1; background:var(--panel-2); border:1px solid var(--grid-line); color:var(--text); border-radius:6px; padding:4px 7px; font-size:14px; min-width:0; }
+  .note-add-row button{ flex:0 0 auto; background:var(--teal); color:var(--teal-ink); border:0; border-radius:6px; padding:0 10px; font-weight:700; font-size:14px; cursor:pointer; }
+  .note-sharebox{ margin-top:5px; padding:6px 8px; border:1px solid var(--grid-line); border-radius:6px; background:var(--panel-2); }
+  .note-sharebox .note-help{ font-size:12.5px; color:var(--text-dim); line-height:1.25; margin-bottom:5px; }
+  .note-sharebox input{ width:100%; background:var(--panel-2); border:1px solid var(--grid-line); color:var(--text); border-radius:6px; padding:4px 7px; font-size:13.5px; min-width:0; }
+  .note-share-actions{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .note-share-actions a, .note-share-actions button{ background:var(--panel-2); border:1px solid var(--grid-line); color:var(--text); border-radius:6px; padding:3px 9px; font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; }
+  .note-share-actions .primary{ background:var(--teal); color:var(--teal-ink); border-color:transparent; }
+  .note-share-actions .danger:hover{ color:var(--bad); border-color:var(--bad); }
+  .note-err{ font-size:12.5px; color:var(--bad); margin-top:3px; }
+
   /* ============ FOOTER STRIP (ship status + market ticker) ============ */
   .footer-strip{ display:flex; align-items:center; gap:14px; padding:0 6px; overflow:hidden; }
   /* Ship status flavor line rotates every 9s and can run long ("Comm relays synced with
@@ -2851,18 +2875,188 @@
     return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
   }
 
+  /* ---- per-note sharing ----
+     Each note can be shared on its own, at any time, and un-shared again. Sharing makes a link
+     (/n/<id>) that shows just that note; whoever has it can add lines to the note afterwards, and
+     the additions show up under the note here too. Stopping the share deletes the server copy, so
+     the link stops working. The note itself carries shareId/shareToken (synced like the rest). */
+  var NOTE_L = "en";
+  var NOTE_STR = (NOTE_L === "fr") ? {
+    share: "Partager", shared: "Partagée", tag: "⇄ Partagée", making: "Création du lien…", stopping: "Arrêt…",
+    stop: "Cesser le partage", copy: "Copier le lien", copied: "Copié!", text: "Envoyer par texto", nativeShare: "Partager…",
+    addPh: "Ajouter à cette note…", add: "Ajouter", hide: "Masquer",
+    help: "Toute personne ayant ce lien peut lire cette note et y ajouter du texte. Elle ne peut pas la modifier.",
+    err: "Impossible de partager cette note. Réessayez.", stopErr: "Impossible d’arrêter le partage. Réessayez.",
+    smsMsg: "Une note partagée pour toi :", addErr: "Impossible d’ajouter cela. Réessayez."
+  } : {
+    share: "Share", shared: "Shared", tag: "⇄ Shared", making: "Making link…", stopping: "Stopping…",
+    stop: "Stop sharing", copy: "Copy link", copied: "Copied!", text: "Text it", nativeShare: "Share…",
+    addPh: "Add to this note…", add: "Add", hide: "Hide",
+    help: "Anyone with this link can read this note and add to it. They can’t change what’s already written.",
+    err: "Couldn’t share this note. Try again.", stopErr: "Couldn’t stop sharing. Try again.",
+    smsMsg: "A shared note for you:", addErr: "Couldn’t add that. Try again."
+  };
+  var noteAdds = {}, noteOpen = {}, noteBusy = {}, noteErr = {};
+  function noteSave(){ writeLS(LS.captainsLog, captainsLog); syncPush("log", captainsLog); }
+  function noteById(id){ for(var i = 0; i < captainsLog.length; i++){ if(captainsLog[i].id === id) return captainsLog[i]; } return null; }
+  function noteUrl(n){ return location.origin + "/n/" + n.shareId; }
+  function noteTyping(){
+    var a = document.activeElement;
+    return !!(a && logBody && logBody.contains(a) && a.tagName === "INPUT");
+  }
+  function noteCopy(text, btn){
+    function ok(){ var old = btn.textContent; btn.textContent = NOTE_STR.copied; setTimeout(function(){ btn.textContent = old; }, 1600); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try{ if(document.execCommand("copy")) ok(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok).catch(fallback); }
+    else fallback();
+  }
+  function noteShare(id){
+    var n = noteById(id); if(!n || noteBusy[id]) return;
+    noteBusy[id] = "making"; delete noteErr[id]; renderLog();
+    fetch("/api/note-share", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: n.text, from: G_FROM, lang: NOTE_L })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); }).then(function(res){
+      if(!res.ok || !res.d || !res.d.id) throw new Error("no id");
+      var cur = noteById(id);
+      if(cur){ cur.shareId = res.d.id; cur.shareToken = res.d.token; noteAdds[cur.shareId] = []; noteOpen[id] = true; noteSave(); }
+      else { fetch("/api/note-share", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: res.d.id, token: res.d.token, unshare: true }) }).catch(function(){}); }
+      delete noteBusy[id]; renderLog();
+    }).catch(function(){ delete noteBusy[id]; noteErr[id] = NOTE_STR.err; renderLog(); });
+  }
+  function noteUnshare(id){
+    var n = noteById(id); if(!n || !n.shareId || noteBusy[id]) return;
+    var sid = n.shareId, tok = n.shareToken;
+    noteBusy[id] = "stopping"; delete noteErr[id]; renderLog();
+    fetch("/api/note-share", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: sid, token: tok, unshare: true })
+    }).then(function(r){
+      if(!r.ok && r.status !== 404) throw new Error("unshare failed");   // only drop the link here once the server copy is really gone
+      var cur = noteById(id);
+      if(cur){ delete cur.shareId; delete cur.shareToken; noteSave(); }
+      delete noteAdds[sid]; delete noteOpen[id]; delete noteBusy[id]; renderLog();
+    }).catch(function(){ delete noteBusy[id]; noteErr[id] = NOTE_STR.stopErr; renderLog(); });
+  }
+  function noteAddTo(id, text){
+    var n = noteById(id); if(!n || !n.shareId) return;
+    fetch("/api/note-share", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: n.shareId, add: text })
+    }).then(function(r){ if(!r.ok) throw new Error("add failed"); return r.json(); }).then(function(d){
+      noteAdds[n.shareId] = d.adds || []; delete noteErr[id]; renderLog();
+    }).catch(function(){ noteErr[id] = NOTE_STR.addErr; renderLog(); });
+  }
+  // Pull in lines other people added, and notice a share that was stopped from another device.
+  function noteRefreshShared(){
+    var ids = captainsLog.filter(function(n){ return n.shareId; }).map(function(n){ return n.id; });
+    if(!ids.length) return;
+    var changed = false, pending = ids.length;
+    ids.forEach(function(id){
+      var n = noteById(id), sid = n && n.shareId;
+      if(!sid){ if(--pending === 0 && changed && !noteTyping()) renderLog(); return; }
+      fetch("/api/note-share?id=" + encodeURIComponent(sid), { cache: "no-store" }).then(function(r){
+        if(r.status === 404) return "gone";
+        return r.ok ? r.json() : null;
+      }).then(function(d){
+        if(d === "gone"){
+          var cur = noteById(id);
+          if(cur && cur.shareId === sid){ delete cur.shareId; delete cur.shareToken; noteSave(); changed = true; }
+        } else if(d && JSON.stringify(d.adds || []) !== JSON.stringify(noteAdds[sid] || [])){
+          noteAdds[sid] = d.adds || []; changed = true;
+        }
+      }).catch(function(){}).then(function(){ if(--pending === 0 && changed && !noteTyping()) renderLog(); });
+    });
+  }
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) noteRefreshShared(); });
+  setInterval(function(){ if(!document.hidden) noteRefreshShared(); }, 30000);
+  setTimeout(noteRefreshShared, 2500);
+
   function renderLog(){
     if(!logBody) return;
     logBody.innerHTML = "";
     captainsLog.slice().reverse().forEach(function(entry){
-      var row = el("div", "log-row");
-      row.innerHTML = '<div class="log-row-top"><span class="log-ts">' + escapeHtml(fmtLogTs(entry.ts)) + '</span><button type="button" class="log-del">✕</button></div>' +
-        '<div class="log-text">' + escapeHtml(entry.text) + "</div>";
-      row.querySelector(".log-del").addEventListener("click", function(){
-        captainsLog = captainsLog.filter(function(x){ return x.id !== entry.id; });
-        writeLS(LS.captainsLog, captainsLog); syncPush("log", captainsLog);
-        renderLog();
+      var shared = !!entry.shareId, busy = noteBusy[entry.id];
+      var row = el("div", "log-row" + (shared ? " log-shared" : ""));
+      var top = el("div", "log-row-top");
+      var left = el("div", "log-top-l");
+      var ts = el("span", "log-ts"); ts.textContent = fmtLogTs(entry.ts); left.appendChild(ts);
+      if(shared){ var tag = el("span", "note-tag"); tag.textContent = NOTE_STR.tag; left.appendChild(tag); }
+      var right = el("div", "log-top-r");
+      var sb = el("button", "note-sharebtn"); sb.type = "button";
+      sb.setAttribute("aria-pressed", shared ? "true" : "false");
+      sb.disabled = !!busy;
+      sb.textContent = busy === "making" ? NOTE_STR.making : busy === "stopping" ? NOTE_STR.stopping : shared ? (noteOpen[entry.id] ? NOTE_STR.hide : NOTE_STR.shared) : NOTE_STR.share;
+      sb.addEventListener("click", function(){
+        if(!shared){ noteShare(entry.id); }
+        else { noteOpen[entry.id] = !noteOpen[entry.id]; renderLog(); }
       });
+      var del = el("button", "log-del"); del.type = "button"; del.textContent = "✕";
+      del.addEventListener("click", function(){
+        var sid = entry.shareId, tok = entry.shareToken;
+        captainsLog = captainsLog.filter(function(x){ return x.id !== entry.id; });
+        noteSave(); renderLog();
+        if(sid) fetch("/api/note-share", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: sid, token: tok, unshare: true }) }).catch(function(){});
+      });
+      right.appendChild(sb); right.appendChild(del);
+      top.appendChild(left); top.appendChild(right);
+      row.appendChild(top);
+      var txt = el("div", "log-text"); txt.textContent = entry.text; row.appendChild(txt);
+
+      if(shared){
+        var adds = noteAdds[entry.shareId] || [];
+        if(adds.length){
+          var box = el("div", "note-adds");
+          adds.forEach(function(a){
+            var it = el("div", "note-add-item");
+            it.appendChild(document.createTextNode(a.text));
+            var sm = el("small"); sm.textContent = fmtLogTs(a.ts); it.appendChild(sm);
+            box.appendChild(it);
+          });
+          row.appendChild(box);
+        }
+        var ar = el("div", "note-add-row");
+        var ai = el("input"); ai.type = "text"; ai.placeholder = NOTE_STR.addPh; ai.maxLength = 500;
+        var ab = el("button"); ab.type = "button"; ab.textContent = NOTE_STR.add;
+        function submitAdd(){ var v = ai.value.trim(); if(!v) return; ab.disabled = true; noteAddTo(entry.id, v); }
+        ab.addEventListener("click", submitAdd);
+        ai.addEventListener("keydown", function(e){ if(e.key === "Enter") submitAdd(); });
+        ar.appendChild(ai); ar.appendChild(ab); row.appendChild(ar);
+
+        if(noteOpen[entry.id]){
+          var url = noteUrl(entry);
+          var sbx = el("div", "note-sharebox");
+          var help = el("div", "note-help"); help.textContent = NOTE_STR.help; sbx.appendChild(help);
+          var inp = el("input"); inp.type = "text"; inp.readOnly = true; inp.value = url;
+          inp.addEventListener("focus", function(){ this.select(); });
+          sbx.appendChild(inp);
+          var acts = el("div", "note-share-actions");
+          var sms = el("a", "primary"); sms.textContent = NOTE_STR.text;
+          sms.href = "sms:?&body=" + encodeURIComponent(NOTE_STR.smsMsg + "\n" + url);
+          acts.appendChild(sms);
+          if(navigator.share){
+            var nb = el("button"); nb.type = "button"; nb.textContent = NOTE_STR.nativeShare;
+            nb.addEventListener("click", function(){ navigator.share({ text: NOTE_STR.smsMsg, url: url }).catch(function(){}); });
+            acts.appendChild(nb);
+          }
+          var cb = el("button"); cb.type = "button"; cb.textContent = NOTE_STR.copy;
+          cb.addEventListener("click", function(){ noteCopy(url, cb); });
+          acts.appendChild(cb);
+          var stb = el("button", "danger"); stb.type = "button"; stb.textContent = NOTE_STR.stop;
+          stb.addEventListener("click", function(){ noteUnshare(entry.id); });
+          acts.appendChild(stb);
+          sbx.appendChild(acts);
+          row.appendChild(sbx);
+        }
+      }
+      if(noteErr[entry.id]){ var er = el("div", "note-err"); er.textContent = noteErr[entry.id]; row.appendChild(er); }
       logBody.appendChild(row);
     });
     var addRow = el("div", "log-add");
@@ -2873,7 +3067,7 @@
       var text = input.value.trim();
       if(!text) return;
       captainsLog.push({ id: "log" + Date.now(), text: text, ts: new Date().toISOString() });
-      writeLS(LS.captainsLog, captainsLog); syncPush("log", captainsLog);
+      noteSave();
       renderLog();
     }
     $("log-add-btn").addEventListener("click", addEntry);

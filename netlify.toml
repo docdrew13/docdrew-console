@@ -27,3 +27,9 @@
   from = "/l/*"
   to = "/list/?id=:splat"
   status = 200
+
+# Short share links for a single Note: /n/<id> shows the shared note page.
+[[redirects]]
+  from = "/n/*"
+  to = "/note/?id=:splat"
+  status = 200
