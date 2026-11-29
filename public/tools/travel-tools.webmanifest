@@ -1,6 +1,7 @@
 {
   "name": "Travel Tools",
   "short_name": "Travel Tools",
+  "id": "/tools/",
   "start_url": "/tools/travel-planner/",
   "scope": "/tools/",
   "icons": [
