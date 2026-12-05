@@ -1,0 +1,28 @@
+{
+  "name": "Groceries / Épicerie",
+  "short_name": "Groceries",
+  "description": "Grocery list that shares its data with your console",
+  "start_url": "/start/groceries/",
+  "scope": "/start/groceries/",
+  "display": "standalone",
+  "background_color": "#F4F6F4",
+  "theme_color": "#054A07",
+  "icons": [
+    {
+      "src": "/start/groceries/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/start/groceries/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/start/groceries/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
