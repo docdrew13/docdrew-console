@@ -7101,7 +7101,7 @@ function renderSidebar_EN(){
       <div class="tt-nav-sub">Climate &amp; neighborhood lookup</div>
     </div>
   </div>`;
-  const guidesNav = `<a class="guides-nav-card" id="shellGuidesBtn" href="https://docdrew-console.netlify.app/tools/travel-guides/?lang=en" target="_blank" rel="noopener" title="Travel guides (PDF)">
+  const guidesNav = `<a class="guides-nav-card" id="shellGuidesBtn" href="https://docdrew-console.netlify.app/tools/travel-guides/?lang=en" title="Travel guides (PDF)">
     <div class="guides-nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-6A1.5 1.5 0 0 1 2 16Z"/><path d="M22 5.5A1.5 1.5 0 0 0 20.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h6a1.5 1.5 0 0 0 1.5-1.5Z"/></svg></div>
     <div>
       <div class="guides-nav-title">Travel Guides</div>
@@ -7158,7 +7158,7 @@ function renderSidebar_FR(){
       <div class="tt-nav-sub">Climat et quartiers</div>
     </div>
   </div>`;
-  const guidesNav = `<a class="guides-nav-card" id="shellGuidesBtn" href="https://docdrew-console.netlify.app/tools/travel-guides/?lang=fr" target="_blank" rel="noopener" title="Guides de voyage (PDF)">
+  const guidesNav = `<a class="guides-nav-card" id="shellGuidesBtn" href="https://docdrew-console.netlify.app/tools/travel-guides/?lang=fr" title="Guides de voyage (PDF)">
     <div class="guides-nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-6A1.5 1.5 0 0 1 2 16Z"/><path d="M22 5.5A1.5 1.5 0 0 0 20.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h6a1.5 1.5 0 0 0 1.5-1.5Z"/></svg></div>
     <div>
       <div class="guides-nav-title">Guides de voyage</div>
@@ -8756,10 +8756,15 @@ function bookingCardHtml(){ return (LANG==='fr' ? bookingCardHtml_FR : bookingCa
 /* ---------------- Master render ---------------- */
 function render(){
   renderSidebar();
-  if(ui.activeSection==='longweekends'){ renderLongWeekends(); return; }
-  if(ui.activeSection==='traveltools'){ renderTravelTools(); return; }
-  if(ui.selectedTripId && getTrip(ui.selectedTripId)) renderTrip();
+  const hasView = ui.activeSection!=='trips' || !!(ui.selectedTripId && getTrip(ui.selectedTripId));
+  document.body.classList.toggle('has-view', hasView);
+  if(ui.activeSection==='longweekends'){ renderLongWeekends(); }
+  else if(ui.activeSection==='traveltools'){ renderTravelTools(); }
+  else if(ui.selectedTripId && getTrip(ui.selectedTripId)) renderTrip();
   else renderHome();
+  if(hasView && window.matchMedia && window.matchMedia('(max-width:760px)').matches){
+    const c=document.getElementById('content'); if(c) window.scrollTo(0, 0);
+  }
 }
 
 /* ---------------- Language switching ---------------- */
