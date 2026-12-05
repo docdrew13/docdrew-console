@@ -57,6 +57,7 @@ T = {
         "ocean": "Ocean", "sunset": "Sunset", "forest": "Forest", "violet": "Violet", "slate": "Slate",
         "setupBtn": "Run setup again", "gApp": "Open the Groceries app",
         "needOne": "Keep at least one tab selected.",
+        "backup": "Your settings, tasks, notes and groceries are saved only in this browser on this device. After you personalize, use Export Settings (in the Settings panel) to keep a backup file; Import restores it on another device or browser.",
     },
     "fr": {
         "title": "Configurez votre console",
@@ -74,6 +75,7 @@ T = {
         "ocean": "Océan", "sunset": "Coucher de soleil", "forest": "Forêt", "violet": "Violet", "slate": "Ardoise",
         "setupBtn": "Refaire la configuration", "gApp": "Ouvrir l’application Épicerie",
         "needOne": "Gardez au moins un onglet sélectionné.",
+        "backup": "Vos réglages, tâches, notes et listes d’épicerie sont enregistrés seulement dans ce navigateur, sur cet appareil. Après la personnalisation, utilisez Exporter dans le panneau Réglages pour garder un fichier de sauvegarde; Importer le restaure sur un autre appareil ou navigateur.",
     },
 }
 
@@ -323,6 +325,7 @@ JS = r"""
       fi.addEventListener("change", function(e){ var f = e.target.files && e.target.files[0]; if(f) importSettingsFile(f); });
       r5.appendChild(btn(ST.impBtn, false, function(){ fi.click(); })); r5.appendChild(fi);
       card.appendChild(r5);
+      var bk = el("div", "g-msg"); bk.textContent = ST.backup; card.appendChild(bk);
 
       // actions
       var warn = el("div", "g-warn");
