@@ -156,30 +156,152 @@
   }
   function flash(msg){ note = msg; clearTimeout(noteTimer); noteTimer = setTimeout(function(){ note = ""; render(); }, 4000); render(); }
 
-  /* ---- storage + sync ---- */
-  function push(){
-    return;
-    fetch(SYNC_URL, { method:"PUT", headers:{ "content-type":"application/json" }, body:JSON.stringify(items) }).catch(function(){});
+  /* ---- storage + optional live sharing with a private code ----
+     Local-only until the person creates or joins a shared list. A shared list lives on the server
+     under a random 10-character code (nobody without the code can reach it). Each item carries a
+     modified time (mt) and deletions are remembered as short-lived "tombstones", so two people
+     editing at once both keep their changes instead of one overwriting the other.
+     Cost control: checks every 30 s, only while the app is on screen, and stops after 5 minutes
+     with no touch/typing (resumes on the next touch). */
+  var LS_SHARECODE = "dds-g-groceries-share", LS_TOMB = "dds-g-groceries-tomb";
+  var POLL_MS = 30000, IDLE_MS = 300000, TOMB_KEEP_MS = 7 * 24 * 3600 * 1000;
+  var CODE_RE = /^[A-HJKMNP-Z2-9]{10}$/;
+  var shareInfo = readLS(LS_SHARECODE, null); if(!shareInfo || !CODE_RE.test(shareInfo.code || "")) shareInfo = null;
+  var tomb = readLS(LS_TOMB, {}); if(!tomb || typeof tomb !== "object" || Array.isArray(tomb)) tomb = {};
+  var snap = {};
+  function sig(g){ var c = {}; for(var k in g){ if(k !== "mt") c[k] = g[k]; } return JSON.stringify(c); }
+  function takeSnap(){ snap = {}; items.forEach(function(g){ snap[g.id] = sig(g); }); }
+  takeSnap();
+  function syncUrl(){ return "/api/sync?collection=groceries&owner=" + shareInfo.code; }
+  function stamp(){
+    var now = Date.now(), ids = {};
+    items.forEach(function(g){ ids[g.id] = 1; if(!g.mt || snap[g.id] !== sig(g)) g.mt = now; });
+    Object.keys(snap).forEach(function(id){ if(!ids[id]) tomb[id] = now; });
+    takeSnap();
   }
-  function save(){ lastWrite = Date.now(); shareUrl = ""; writeLS(LS_ITEMS, items); push(); }
   function prune(){
     var now = Date.now();
     items = items.filter(function(g){ return !(g.done && g.doneTs && now - g.doneTs > KEEP_DONE_MS); });
+    Object.keys(tomb).forEach(function(id){ if(now - tomb[id] > TOMB_KEEP_MS) delete tomb[id]; });
   }
-  function refresh(initial){
-    return;
-    fetch(SYNC_URL, { cache:"no-store" }).then(function(r){
-      if(!r.ok) return null;
-      var exists = r.headers.get("x-sync-exists") === "1";
-      return r.json().then(function(list){ return { exists:exists, list:list }; });
+  function persist(){ writeLS(LS_ITEMS, items); writeLS(LS_TOMB, tomb); }
+  function save(){
+    lastWrite = Date.now(); shareUrl = "";
+    if(shareInfo) stamp(); else takeSnap();
+    persist(); schedulePush();
+  }
+  function entries(m){ return m.items.concat(Object.keys(m.tomb).map(function(id){ return { id:id, deleted:true, mt:m.tomb[id] }; })); }
+  function fp(list){ return list.map(function(e){ return e.id + "|" + (e.mt || 0) + "|" + (e.deleted ? "x" : sig(e)); }).sort().join("\n"); }
+  function mergeInto(remote){
+    var best = {};
+    function consider(e){
+      if(!e || !e.id) return;
+      var cur = best[e.id], em = e.mt || 0;
+      if(!cur || em > (cur.mt || 0) || (em === (cur.mt || 0) && e.deleted)) best[e.id] = e;
+    }
+    (Array.isArray(remote) ? remote : []).forEach(consider);
+    Object.keys(tomb).forEach(function(id){ consider({ id:id, deleted:true, mt:tomb[id] }); });
+    items.forEach(consider);
+    var now = Date.now(), outItems = [], outTomb = {};
+    Object.keys(best).forEach(function(id){
+      var e = best[id];
+      if(e.deleted){ if(now - (e.mt || 0) < TOMB_KEEP_MS) outTomb[id] = e.mt || 0; }
+      else if(!(e.done && e.doneTs && now - e.doneTs > KEEP_DONE_MS)) outItems.push(e);
+    });
+    outItems.sort(function(a, b){ return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
+    return { items: outItems, tomb: outTomb };
+  }
+  var pushTimer = null, syncing = false;
+  function schedulePush(){ if(!shareInfo) return; clearTimeout(pushTimer); pushTimer = setTimeout(exchange, 1500); }
+  function exchange(){
+    if(!shareInfo || syncing) return Promise.resolve();
+    syncing = true;
+    var exists = false;
+    return fetch(syncUrl(), { cache:"no-store" }).then(function(r){
+      if(!r.ok) throw 0;
+      exists = r.headers.get("x-sync-exists") === "1";
+      return r.json();
     }).then(function(remote){
-      if(!remote || !Array.isArray(remote.list)) return;
-      if(Date.now() - lastWrite < 4000) return;
-      if(remote.list.length > 0 || remote.exists){
-        if(JSON.stringify(remote.list) !== JSON.stringify(items)){ items = remote.list; prune(); writeLS(LS_ITEMS, items); render(); }
-      } else if(initial && items.length > 0){ push(); }
-      translatePending();
-    }).catch(function(){});
+      var m = mergeInto(remote);
+      var localChanged = fp(m.items) !== fp(items);
+      var remoteChanged = fp(entries(m)) !== fp(Array.isArray(remote) ? remote : []);
+      if(localChanged || Object.keys(m.tomb).length !== Object.keys(tomb).length){
+        items = m.items; tomb = m.tomb; takeSnap(); persist();
+        if(localChanged) render();
+      }
+      if(remoteChanged || !exists){
+        return fetch(syncUrl(), { method:"PUT", headers:{ "content-type":"application/json" }, body:JSON.stringify(entries(m)) });
+      }
+    }).catch(function(){}).then(function(){ syncing = false; });
+  }
+  function refresh(){ return exchange(); }
+
+  /* ---- live-sharing screens ---- */
+  var SH = {"en": {"shareLive": "Share live with someone…", "shareHead": "Share this list live", "explain": "Anyone with the code can see and edit this list, and nobody else can. Create a list, send the code to the other person, and they enter it on their device.", "create": "Create a shared list", "haveCode": "Already have a code?", "codePh": "Enter code", "join": "Join", "joinNote": "Items already on this device are added to the shared list.", "badCode": "That code doesn’t look right.", "notFound": "Code not found. Check it and try again.", "netErr": "Couldn’t reach the server. Try again.", "checking": "Checking…", "sharedLive": "Shared live", "copyCode": "Copy code", "copied": "Copied!", "stop": "Stop sharing", "hint": "Changes appear on the other device within about 30 seconds while the app is open. Stopping keeps your copy on this device.", "close": "Close"}, "fr": {"shareLive": "Partager en direct avec quelqu’un…", "shareHead": "Partager cette liste en direct", "explain": "Seules les personnes qui ont le code peuvent voir et modifier cette liste. Créez une liste, envoyez le code à l’autre personne, et elle le saisit sur son appareil.", "create": "Créer une liste partagée", "haveCode": "Vous avez déjà un code?", "codePh": "Saisir le code", "join": "Joindre", "joinNote": "Les articles déjà sur cet appareil sont ajoutés à la liste partagée.", "badCode": "Ce code ne semble pas valide.", "notFound": "Code introuvable. Vérifiez-le et réessayez.", "netErr": "Impossible de joindre le serveur. Réessayez.", "checking": "Vérification…", "sharedLive": "Partagée en direct", "copyCode": "Copier le code", "copied": "Copié!", "stop": "Arrêter le partage", "hint": "Les changements apparaissent sur l’autre appareil en 30 secondes environ tant que l’application est ouverte. En arrêtant, vous gardez votre copie sur cet appareil.", "close": "Fermer"}};
+  var shOpen = false, shMsg = "", shJoinDraft = "";
+  function fmtCode(c){ return c.slice(0, 5) + "-" + c.slice(5); }
+  function newCode(){
+    var a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", b = new Uint8Array(10), s = "";
+    (window.crypto || window.msCrypto).getRandomValues(b);
+    for(var i = 0; i < 10; i++) s += a.charAt(b[i] % a.length);
+    return s;
+  }
+  function normCode(raw){ var c = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return CODE_RE.test(c) ? c : ""; }
+  function adopt(code){
+    shareInfo = { code: code, since: Date.now() };
+    writeLS(LS_SHARECODE, shareInfo);
+    snap = {}; stamp(); persist();
+    shOpen = false; shMsg = ""; shJoinDraft = "";
+    lastAct = Date.now(); idle = false;
+    render(); return exchange();
+  }
+  function startShare(){ adopt(newCode()); }
+  function joinShare(raw){
+    var code = normCode(raw), h = SH[lang];
+    if(!code){ shMsg = h.badCode; render(); return; }
+    shMsg = h.checking; render();
+    fetch("/api/sync?collection=groceries&owner=" + code, { cache:"no-store" }).then(function(r){
+      if(!r.ok) throw 0;
+      if(r.headers.get("x-sync-exists") !== "1"){ shMsg = SH[lang].notFound; render(); return; }
+      adopt(code);
+    }).catch(function(){ shMsg = SH[lang].netErr; render(); });
+  }
+  function stopShare(){
+    shareInfo = null; try{ localStorage.removeItem(LS_SHARECODE); }catch(e){}
+    tomb = {}; persist(); takeSnap(); shOpen = false; shMsg = ""; render();
+  }
+  function shareSection(){
+    var h = SH[lang], box = el("div", "sharebox");
+    if(shareInfo){
+      var hd = el("div", "sharehead"); var st = el("strong"); st.textContent = h.sharedLive; hd.appendChild(st); box.appendChild(hd);
+      var code = el("div"); code.style.cssText = "font:600 22px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;margin:8px 0 4px;";
+      code.textContent = fmtCode(shareInfo.code); box.appendChild(code);
+      var hint = el("div", "note"); hint.textContent = h.hint; box.appendChild(hint);
+      var acts = el("div", "actions");
+      acts.appendChild(btn(h.copyCode, "", function(ev){ copy(fmtCode(shareInfo.code), ev.currentTarget, h.copyCode, h.copied); }));
+      acts.appendChild(btn(h.stop, "", function(){ stopShare(); }));
+      box.appendChild(acts);
+      return box;
+    }
+    if(!shOpen){
+      var tg = el("button", "toggle"); tg.type = "button"; tg.textContent = h.shareLive;
+      tg.addEventListener("click", function(){ shOpen = true; shMsg = ""; render(); });
+      return tg;
+    }
+    var hd2 = el("div", "sharehead"); var st2 = el("strong"); st2.textContent = h.shareHead; hd2.appendChild(st2);
+    var x = el("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", h.close); x.addEventListener("click", function(){ shOpen = false; shMsg = ""; render(); });
+    hd2.appendChild(x); box.appendChild(hd2);
+    var ex = el("div", "note"); ex.textContent = h.explain; box.appendChild(ex);
+    var a1 = el("div", "actions"); a1.appendChild(btn(h.create, "primary", startShare)); box.appendChild(a1);
+    var lab = el("div", "note"); lab.textContent = h.haveCode; box.appendChild(lab);
+    var inp = el("input"); inp.type = "text"; inp.placeholder = h.codePh; inp.value = shJoinDraft; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "characters");
+    inp.addEventListener("input", function(){ shJoinDraft = inp.value; });
+    inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); joinShare(inp.value); } });
+    box.appendChild(inp);
+    var a2 = el("div", "actions"); a2.appendChild(btn(h.join, "", function(){ joinShare(inp.value); })); box.appendChild(a2);
+    var jn = el("div", "note"); jn.textContent = h.joinNote; box.appendChild(jn);
+    if(shMsg){ var m = el("div", "note"); m.textContent = shMsg; box.appendChild(m); }
+    return box;
   }
 
   /* ---- add (one item, or many separated by commas / new lines; understands "Copy list" output) ---- */
@@ -349,6 +471,7 @@
       if(showDone) after.appendChild(btn(s.clearDone, "", function(){ items = items.filter(function(g){ return !g.done; }); save(); render(); }));
     }
     if(note){ var n = el("div", "note"); n.textContent = note; after.appendChild(n); }
+    after.appendChild(shareSection());
     if(hadFocus){ input.focus(); }
   }
 
@@ -361,9 +484,16 @@
     var txt = (e.clipboardData || window.clipboardData).getData("text");
     if(txt && /\r|\n/.test(txt.trim())){ e.preventDefault(); addItems(txt); }
   });
-  document.addEventListener("visibilitychange", function(){ if(!document.hidden) refresh(false); });
-  setInterval(function(){ if(!document.hidden) refresh(false); }, 60000);
-  prune(); render(); refresh(true);
+  var lastAct = Date.now(), idle = false;
+  function act(){ lastAct = Date.now(); if(idle){ idle = false; if(!document.hidden) exchange(); } }
+  ["pointerdown", "keydown", "touchstart", "scroll", "mousemove"].forEach(function(ev){ window.addEventListener(ev, act, { passive:true }); });
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden){ lastAct = Date.now(); idle = false; exchange(); } });
+  setInterval(function(){
+    if(!shareInfo || document.hidden) return;
+    if(Date.now() - lastAct > IDLE_MS){ idle = true; return; }
+    exchange();
+  }, POLL_MS);
+  prune(); render(); exchange();
 })();
 </script>
 </body>

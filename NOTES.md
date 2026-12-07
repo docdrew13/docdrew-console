@@ -186,3 +186,12 @@ All client-side, straight from ESPN's public site.api (ESPN blocks Netlify's ser
 - **Local-only:** cloud sync is off (`SYNC_ON=false`), grocery auto-translation is off (it costs API money), no stocks/sports/podcasts/links preset. Export/Import Settings moves data between devices. Cloud sync with a private code is a possible later addition.
 - Groceries app and the console's Groceries panel read the same `dds-g-groceries` key (same origin), so one list, two icons: `/start/manifest.webmanifest` (console) and `/start/groceries/manifest.webmanifest`. Language is one setting (`dds-g-lang`); changing it in either redirects the other.
 - Shared Netlify functions (news, weather, quotes, ...) and share links (`/api/grocery-share`, `/api/note-share`) are used by anyone with the URL; they run on this site's Netlify allowance.
+
+## Shared grocery list by private code (generic Groceries app, 2026-12-07)
+- In `/start/groceries/`: "Share live with someone…" creates a random 10-character code (alphabet without I/L/O/0/1). The other person enters it under "Already have a code?" and both apps then keep one list on the server (`/api/sync?collection=groceries&owner=<code>`). Anyone with the code can read and edit; there is no other protection.
+- `netlify/functions/sync.mts` accepts code-style owners for the `groceries` collection only, with tighter caps (300 entries, 96 KB). Fixed owners (main, shared, pj-shared, ...) are unchanged.
+- Merge, not overwrite: each item carries `mt` (modified time); deletions are kept 7 days as `{id, deleted, mt}` tombstones. Newest `mt` per id wins, so two people adding at the same time both keep their items.
+- Cost rules: checks every 30 s, only while the app is visible, and stops after 5 minutes without touch/typing (resumes on the next touch or when the tab returns to view). Own changes push after 1.5 s. No requests at all if the list isn't shared.
+- Share code and tombstones are in `dds-g-groceries-share` / `dds-g-groceries-tomb`, included in the console's Export/Import. The console's Groceries panel does NOT sync via the code (it would write items without `mt`); manage a shared list from the Groceries app.
+- Tested 2026-12-07: real `sync.mts` handler behind a local server (stubbed Blobs), two simulated people: join, concurrent adds, delete without resurrection, wrong/bad code, stop sharing, FR labels, poll cadence and idle stop. Not tested on the live Netlify Blobs runtime.
+- The older fixed-owner pages (Aviva/Andrea, Julia/Peter, Maria) still poll every 8 s while visible; unchanged.
