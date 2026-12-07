@@ -579,6 +579,28 @@
   .nav-stack .tt-nav-card,.nav-stack .lw-nav-card,.nav-stack .guides-nav-card{margin:10px 12px 0;}
   .guides-nav-card{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px dashed var(--primary);border-radius:var(--radius-md);cursor:pointer;background:var(--primary-light);text-decoration:none;transition:border-style .1s;}
   .guides-nav-card:hover{border-style:solid;}
+  .guides-nav-card.active{border-style:solid;box-shadow:var(--shadow-sm);}
+  .gd-hero{background:var(--primary-light);border:1px solid var(--primary);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:20px;}
+  .gd-hero h2{margin:0;font-size:20px;color:var(--text);display:flex;align-items:center;gap:8px;}
+  .gd-hero h2 svg{width:20px;height:20px;color:var(--primary);}
+  .gd-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+  .gd-chip{border:1.5px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 14px;font:600 13px/1.2 inherit;cursor:pointer;}
+  .gd-chip.on{background:var(--primary);border-color:var(--primary);color:#fff;}
+  .gd-h3{display:flex;align-items:center;gap:10px;margin:22px 0 14px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);}
+  .gd-h3::after{content:"";flex:1;height:1px;background:var(--border);}
+  .gd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
+  .gd-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;}
+  .gd-cover{display:block;aspect-ratio:520/673;background:var(--surface-alt);overflow:hidden;}
+  .gd-cover img{width:100%;height:100%;object-fit:cover;display:block;}
+  .gd-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .gd-body h4{margin:0;font-size:15px;line-height:1.3;}
+  .gd-blurb{margin:0;font-size:12.5px;color:var(--text-muted);flex:1;}
+  .gd-meta{display:flex;flex-wrap:wrap;gap:6px;}
+  .gd-tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--border);color:var(--text-muted);}
+  .gd-actions{display:flex;flex-direction:column;gap:6px;}
+  .gd-actions a{display:block;text-align:center;padding:7px 10px;border-radius:8px;border:1.5px solid var(--border);font:600 13px/1.2 inherit;color:var(--text);text-decoration:none;}
+  .gd-actions a.p{background:var(--primary);border-color:var(--primary);color:#fff;}
+  @media (max-width:760px){.gd-grid{grid-template-columns:1fr 1fr;gap:10px;}.gd-blurb{display:none;}}
   .guides-nav-icon{color:var(--primary);flex-shrink:0;margin-top:1px;display:flex;}
   .guides-nav-icon svg{width:16px;height:16px;}
   .guides-nav-title{font-weight:700;font-size:13px;color:var(--primary);}
@@ -954,6 +976,66 @@ function setTab(tab){ ui.activeTab=tab; render(); }
 function toggleTripFilters(){ ui.filtersCollapsed = !ui.filtersCollapsed; render(); }
 function showLongWeekends(){ ui.activeSection='longweekends'; ui.selectedTripId=null; if(!ui.lwList) ui.lwList='noDog'; render(); }
 function setLwList(list){ ui.lwList=list; render(); }
+const GUIDES_DATA = [
+  { id:'milan', added:'2026-11-21', pages:{en:35, fr:35}, lgbt:true,
+    en:{ title:'Milan, Neighbourhood by Neighbourhood', file:'Milan Guide - Neighbourhood by Neighbourhood.pdf', mb:5.2,
+         blurb:'Courtyards, canals and Liberty façades beyond the Duomo and the fashion streets: 9 neighbourhoods from Brera to the Navigli, Porta Venezia’s gay village, and day trips to Como, Bergamo, Stresa, Pavia, Monza and Verona.' },
+    fr:{ title:'Milan, quartier par quartier', file:'Guide de Milan - Quartier par quartier.pdf', mb:5.2,
+         blurb:'Cours, canaux et façades Liberty au-delà du Duomo et des rues de la mode : 9 quartiers de Brera aux Navigli, le village gai de Porta Venezia, et des excursions à Côme, Bergame, Stresa, Pavie, Monza et Vérone.' } },
+  { id:'florence', added:'2026-11-21', pages:{en:29, fr:29}, lgbt:true,
+    en:{ title:'Florence, Neighbourhood by Neighbourhood', file:'Florence Guide - Neighbourhood by Neighbourhood.pdf', mb:4.7,
+         blurb:'Markets, workshops, trattorie and quiet churches beyond the Duomo and the Uffizi: the Oltrarno, Sant’Ambrogio and the lanes between. 7 quartieri and day trips to Fiesole, Pisa, Lucca, Siena and Bologna.' },
+    fr:{ title:'Florence, quartier par quartier', file:'Guide de Florence - Quartier par quartier.pdf', mb:4.7,
+         blurb:'Marchés, ateliers, trattorie et églises tranquilles au-delà du Duomo et des Offices : l’Oltrarno, Sant’Ambrogio et les ruelles entre les deux. 7 quartiers et des excursions à Fiesole, Pise, Lucques, Sienne et Bologne.' } },
+  { id:'rome', added:'2026-11-21', pages:{en:37, fr:36}, lgbt:true,
+    en:{ title:'Rome, Neighbourhood by Neighbourhood', file:'Rome Guide - Neighbourhood by Neighbourhood.pdf', mb:6.3,
+         blurb:'Cafés, markets, trattorie and hidden corners well beyond the Colosseum: 11 neighbourhoods from Monti to Testaccio, Gay Street, and day trips to Ostia Antica, Tivoli and Orvieto.' },
+    fr:{ title:'Rome, quartier par quartier', file:'Guide de Rome - Quartier par quartier.pdf', mb:6.4,
+         blurb:'Cafés, marchés, trattorie et coins cachés bien au-delà du Colisée : 11 quartiers de Monti à Testaccio, la Gay Street, et des excursions à Ostia Antica, Tivoli et Orvieto.' } },
+  { id:'playa', added:'2026-09-27', pages:{en:40, fr:40}, lgbt:true,
+    en:{ title:'Playa del Carmen & the Riviera Maya', file:'Playa del Carmen Guide - Area by Area.pdf', mb:4.7,
+         blurb:'The Quinta, Playacar and the local side, plus day trips to Cozumel, the cenotes, Akumal, Tulum, Cobá, Chichén Itzá and Cancún — and 2–3 day escapes to Mérida, Bacalar and Holbox.' },
+    fr:{ title:'Playa del Carmen et la Riviera Maya', file:'Guide de Playa del Carmen - Secteur par secteur.pdf', mb:4.7,
+         blurb:'La Quinta, Playacar et le côté local, des excursions à Cozumel, aux cénotes, à Akumal, Tulum, Cobá, Chichén Itzá et Cancún — et des escapades de 2 ou 3 jours à Mérida, Bacalar et Holbox.' } },
+  { id:'sicily', added:'2026-09-27', pages:{en:46, fr:45}, lgbt:true,
+    en:{ title:'Sicily, Region by Region', file:'Sicily Guide - Region by Region.pdf', mb:6.5,
+         blurb:'Arab-Norman gold, Greek temples in wheat fields, Baroque towns, fish markets and a volcano on the skyline. 13 regions, Palermo & Ortigia as bases, plus the islands and Malta.' },
+    fr:{ title:'La Sicile, région par région', file:'Guide de la Sicile - Région par région.pdf', mb:6.5,
+         blurb:'Ors arabo-normands, temples grecs dans les blés, villes baroques, marchés aux poissons et un volcan à l’horizon. 13 régions, Palerme et Ortygie comme ports d’attache, les îles et Malte.' } },
+  { id:'santafe', added:'2026-09-27', pages:{en:40}, lgbt:true,
+    en:{ title:'Santa Fe, Neighbourhood by Neighbourhood', file:'Santa Fe Guide - Neighbourhood by Neighbourhood.pdf', mb:6.0,
+         blurb:'Adobe lanes, red or green chile, Pueblo pottery and Canyon Road galleries. 9 neighbourhoods and 8 day trips, from Taos to Tent Rocks.' } },
+  { id:'malta', added:'2026-09-27', pages:{en:42, fr:42}, lgbt:true,
+    en:{ title:'Malta & Gozo, Area by Area', file:'Malta Guide - Area by Area.pdf', mb:5.9,
+         blurb:'Harbour towns, temples older than the pyramids, village festas and rock-ledge swims. 11 areas across Malta and Gozo, plus Comino and Sicily.' },
+    fr:{ title:'Malte et Gozo, secteur par secteur', file:'Guide de Malte - Secteur par secteur.pdf', mb:5.9,
+         blurb:'Villes portuaires, temples plus vieux que les pyramides, fêtes de village et baignades sur les rochers. 11 secteurs à Malte et à Gozo, plus Comino et la Sicile.' } },
+  { id:'paris', added:'2026-09-27', pages:{en:40, fr:40}, lgbt:true,
+    en:{ title:'Paris, Arrondissement by Arrondissement', file:'Paris Guide - Arrondissement by Arrondissement.pdf', mb:8.4,
+         blurb:'Cafés, markets, restaurants, shopping, walks and sights for a month of living in Paris, arrondissement by arrondissement, with rail extensions.' },
+    fr:{ title:'Paris, arrondissement par arrondissement', file:'Guide de Paris - Arrondissement par arrondissement.pdf', mb:8.4,
+         blurb:'Cafés, marchés, restos, magasinage, promenades et attraits pour un mois à vivre à Paris, arrondissement par arrondissement, avec excursions en train.' } },
+];
+const GUIDES_BASE='https://docdrew-console.netlify.app/tools/travel-guides/';
+function showGuides(){ ui.activeSection='guides'; ui.selectedTripId=null; if(!ui.gdFilter) ui.gdFilter=LANG; render(); }
+function setGdFilter(f){ ui.gdFilter=f; render(); }
+function renderGuides(){
+  const c=document.getElementById('content'), fr=LANG==='fr';
+  const F=ui.gdFilter||LANG;
+  const T=fr?{h:'Guides de voyage',en:'Anglais',fr:'Français',all:'Les deux',read:'Lire en ligne',dl:'Télécharger',pages:'pages',secEn:'English editions',secFr:'Éditions en français',onlyEn:'En anglais seulement',none:'Aucun guide dans cette langue pour l’instant.'}
+            :{h:'Travel Guides',en:'English',fr:'Français',all:'Both languages',read:'Read online',dl:'Download',pages:'pages',secEn:'English editions',secFr:'Éditions en français',onlyEn:'English only',none:'No guides in this language yet.'};
+  const card=(g,L)=>{ const e=g[L], url=GUIDES_BASE+'pdf/'+encodeURIComponent(e.file);
+    return `<article class="gd-card"><a class="gd-cover" href="${url}" target="_blank" rel="noopener"><img src="${GUIDES_BASE}covers/${g.id}-${L}.jpg" alt="${esc(e.title)}" loading="lazy" onerror="this.style.display='none'"></a>
+      <div class="gd-body"><h4>${esc(e.title)}</h4><p class="gd-blurb">${esc(e.blurb)}</p>
+      <div class="gd-meta"><span class="gd-tag">${g.pages[L]} ${T.pages} · ${e.mb} MB</span>${!g.fr?`<span class="gd-tag">${T.onlyEn}</span>`:''}</div>
+      <div class="gd-actions"><a class="p" href="${url}" target="_blank" rel="noopener">${T.read}</a><a href="${url}" download="${esc(e.file)}" target="_blank" rel="noopener">${T.dl}</a></div></div></article>`; };
+  const sec=L=>{ const items=GUIDES_DATA.filter(g=>g[L]);
+    return `<h3 class="gd-h3">${L==='fr'?T.secFr:T.secEn}</h3>${items.length?`<div class="gd-grid">${items.map(g=>card(g,L)).join('')}</div>`:`<p>${T.none}</p>`}`; };
+  const order=F==='all'?(fr?['fr','en']:['en','fr']):[F];
+  const chip=(k,l)=>`<button class="gd-chip ${F===k?'on':''}" onclick="setGdFilter('${k}')">${l}</button>`;
+  c.innerHTML=`<div class="gd-page"><div class="gd-hero"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-6A1.5 1.5 0 0 1 2 16Z"/><path d="M22 5.5A1.5 1.5 0 0 0 20.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h6a1.5 1.5 0 0 0 1.5-1.5Z"/></svg> ${T.h}</h2></div>
+    <div class="gd-filters">${chip('en',T.en)}${chip('fr',T.fr)}${chip('all',T.all)}</div>${order.map(sec).join('')}</div>`;
+}
 function showTravelTools(){ ui.activeSection='traveltools'; ui.selectedTripId=null; if(!ui.ttTool) ui.ttTool='climate'; if(ui.ttDest===undefined) ui.ttDest = state.trips.length? state.trips[0].id : '__other__'; render(); }
 function setTtTool(tool){ ui.ttTool=tool; render(); }
 function setTtDest(destId){ ui.ttDest=destId; render(); }
@@ -1110,6 +1192,7 @@ function render(){
   renderSidebar();
   document.body.classList.toggle('has-view', ui.activeSection!=='trips' || !!(ui.selectedTripId && getTrip(ui.selectedTripId)));
   if(ui.activeSection==='longweekends'){ renderLongWeekends(); return; }
+  if(ui.activeSection==='guides'){ renderGuides(); return; }
   if(ui.activeSection==='traveltools'){ renderTravelTools(); return; }
   if(ui.selectedTripId && getTrip(ui.selectedTripId)) renderTrip();
   else renderHome();
@@ -7101,13 +7184,13 @@ function renderSidebar_EN(){
       <div class="tt-nav-sub">Climate &amp; neighborhood lookup</div>
     </div>
   </div>`;
-  const guidesNav = `<a class="guides-nav-card" id="shellGuidesBtn" href="https://docdrew-console.netlify.app/tools/travel-guides/?lang=en" title="Travel guides (PDF)">
+  const guidesNav = `<div class="guides-nav-card ${ui.activeSection==='guides'?'active':''}" id="shellGuidesBtn" onclick="showGuides()" title="Travel guides (PDF)">
     <div class="guides-nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-6A1.5 1.5 0 0 1 2 16Z"/><path d="M22 5.5A1.5 1.5 0 0 0 20.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h6a1.5 1.5 0 0 0 1.5-1.5Z"/></svg></div>
     <div>
       <div class="guides-nav-title">Travel Guides</div>
       <div class="guides-nav-sub">Illustrated city guides (PDF)</div>
     </div>
-  </a>`;
+  </div>`;
   const navHtml = `<div class="nav-stack">${ttNav}${guidesNav}${lwNav}</div><div class="lw-sidebar-divider" style="margin-top:12px"></div>`;
   if(state.trips.length===0){
     list.innerHTML = homeBaseHtml + navHtml + `<div class="empty-sidebar">No trips yet.<br>Click <strong>New Trip</strong> above, or ask Claude to plan one for you.</div>`;
@@ -7158,13 +7241,13 @@ function renderSidebar_FR(){
       <div class="tt-nav-sub">Climat et quartiers</div>
     </div>
   </div>`;
-  const guidesNav = `<a class="guides-nav-card" id="shellGuidesBtn" href="https://docdrew-console.netlify.app/tools/travel-guides/?lang=fr" title="Guides de voyage (PDF)">
+  const guidesNav = `<div class="guides-nav-card ${ui.activeSection==='guides'?'active':''}" id="shellGuidesBtn" onclick="showGuides()" title="Guides de voyage (PDF)">
     <div class="guides-nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-6A1.5 1.5 0 0 1 2 16Z"/><path d="M22 5.5A1.5 1.5 0 0 0 20.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h6a1.5 1.5 0 0 0 1.5-1.5Z"/></svg></div>
     <div>
       <div class="guides-nav-title">Guides de voyage</div>
       <div class="guides-nav-sub">Guides illustrés des villes (PDF)</div>
     </div>
-  </a>`;
+  </div>`;
   const navHtml = `<div class="nav-stack">${ttNav}${guidesNav}${lwNav}</div><div class="lw-sidebar-divider" style="margin-top:12px"></div>`;
   if(state.trips.length===0){
     list.innerHTML = homeBaseHtml + navHtml + `<div class="empty-sidebar">Aucun voyage pour l'instant.<br>Clique sur <strong>Nouveau voyage</strong> ci-dessus, ou demande à Claude d'en planifier un pour toi.</div>`;
@@ -7213,7 +7296,6 @@ function renderLongWeekends_EN(){
     <div class="lw-page">
       <div class="lw-hero">
         <h2>${ICONS.compass} Long Weekend Trips</h2>
-        <p>A running list of 3-5 day loop road trips from ${esc((state.homeBase&&state.homeBase.city)||'home')}. Browse ideas here, then click "Add as a trip" when you're ready to commit dates and build out a full itinerary — that creates a real trip in the list on the left, pre-filled with this option's details, which you can then pare down. Lodging figures are ballpark Airbnb-first nightly estimates to refine closer to booking; nothing here is booked yet, and this page's totals don't count toward any trip's budget.</p>
       </div>
       <div class="lw-toggle">
         <button class="${ui.lwList!=='dogFriendly'?'active':''}" onclick="setLwList('noDog')">${ICONS.compass} No Dog (${(lw.noDog||[]).length})</button>
@@ -7247,7 +7329,6 @@ function renderLongWeekends_FR(){
     <div class="lw-page">
       <div class="lw-hero">
         <h2>${ICONS.compass} Escapades de longue fin de semaine</h2>
-        <p>Une liste évolutive d'escapades en boucle de 3 à 5 jours à partir de ${esc((state.homeBase&&state.homeBase.city)||'la maison')}. Parcours les idées ici, puis clique sur « Ajouter comme voyage » quand tu es prêt à fixer des dates et à bâtir un itinéraire complet — ça crée un vrai voyage dans la liste à gauche, pré-rempli avec les détails de cette option, que tu peux ensuite ajuster. Les montants d'hébergement sont des estimations approximatives de type Airbnb à préciser au moment de réserver; rien n'est encore réservé ici, et les totaux de cette page ne comptent pas dans le budget d'un voyage.</p>
       </div>
       <div class="lw-toggle">
         <button class="${ui.lwList!=='dogFriendly'?'active':''}" onclick="setLwList('noDog')">${ICONS.compass} Sans chien (${(lw.noDog||[]).length})</button>
@@ -7314,7 +7395,6 @@ function renderTravelTools_EN(){
     <div class="tt-page">
       <div class="tt-hero">
         <h2>${ICONS.cloud} Travel Tools</h2>
-        <p>Look up climate patterns -- and, once you're close to departure, actual forecasts -- plus a neighborhood-by-neighborhood breakdown for picking where to stay, for any destination in your planner or anywhere else you're just curious about (pick "Other" in the dropdown). This data is researched by Claude and saved as a snapshot (the planner itself has no live internet connection), so just ask me to refresh anything that looks stale.</p>
       </div>
       <div class="tt-toggle">
         <button class="${tool==='climate'?'active':''}" onclick="setTtTool('climate')">${ICONS.cloud} Climate &amp; Weather</button>
@@ -7345,7 +7425,6 @@ function renderTravelTools_FR(){
     <div class="tt-page">
       <div class="tt-hero">
         <h2>${ICONS.cloud} Outils de voyage</h2>
-        <p>Consulte les tendances climatiques — et, une fois près du départ, les prévisions réelles — ainsi qu'un portrait quartier par quartier pour choisir où loger, pour toute destination dans ton planificateur ou ailleurs, juste par curiosité (choisis « Autre » dans le menu déroulant). Ces données sont recherchées par Claude et enregistrées comme instantané (le planificateur lui-même n'a pas de connexion internet en direct), alors demande-moi simplement de rafraîchir tout ce qui semble dépassé.</p>
       </div>
       <div class="tt-toggle">
         <button class="${tool==='climate'?'active':''}" onclick="setTtTool('climate')">${ICONS.cloud} Climat et météo</button>
@@ -8759,6 +8838,7 @@ function render(){
   const hasView = ui.activeSection!=='trips' || !!(ui.selectedTripId && getTrip(ui.selectedTripId));
   document.body.classList.toggle('has-view', hasView);
   if(ui.activeSection==='longweekends'){ renderLongWeekends(); }
+  else if(ui.activeSection==='guides'){ renderGuides(); }
   else if(ui.activeSection==='traveltools'){ renderTravelTools(); }
   else if(ui.selectedTripId && getTrip(ui.selectedTripId)) renderTrip();
   else renderHome();
