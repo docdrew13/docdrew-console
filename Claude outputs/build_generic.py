@@ -487,6 +487,13 @@ GROCERY_SYNC = r"""  /* ---- storage + optional live sharing with a private code
     shareInfo = null; try{ localStorage.removeItem(LS_SHARECODE); }catch(e){}
     tomb = {}; persist(); takeSnap(); shOpen = false; shMsg = ""; render();
   }
+  function autoJoin(){
+    var m = /[#&]join=([A-Za-z0-9-]+)/.exec(location.hash || ""); if(!m) return;
+    try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+    var code = normCode(m[1]);
+    if(shareInfo){ if(code && code !== shareInfo.code) flash(SH[lang].alreadySharing); return; }
+    shOpen = true; shJoinDraft = m[1]; joinShare(m[1]);
+  }
   function shareSection(){
     var h = SH[lang], box = el("div", "sharebox");
     if(shareInfo){
@@ -495,6 +502,10 @@ GROCERY_SYNC = r"""  /* ---- storage + optional live sharing with a private code
       code.textContent = fmtCode(shareInfo.code); box.appendChild(code);
       var hint = el("div", "note"); hint.textContent = h.hint; box.appendChild(hint);
       var acts = el("div", "actions");
+      var link = location.origin + location.pathname + "#join=" + shareInfo.code, msg = h.joinMsg;
+      var t = el("a", "btn primary"); t.textContent = h.textLink; t.href = "sms:?&body=" + encodeURIComponent(msg + "\n" + link); acts.appendChild(t);
+      if(navigator.share) acts.appendChild(btn(h.nativeShare, "", function(){ navigator.share({ text: msg, url: link }).catch(function(){}); }));
+      acts.appendChild(btn(h.copyLink, "", function(ev){ copy(msg + " " + link, ev.currentTarget, h.copyLink, h.copied); }));
       acts.appendChild(btn(h.copyCode, "", function(ev){ copy(fmtCode(shareInfo.code), ev.currentTarget, h.copyCode, h.copied); }));
       acts.appendChild(btn(h.stop, "", function(){ stopShare(); }));
       box.appendChild(acts);
@@ -531,7 +542,8 @@ GROCERY_WIRE = r"""  var lastAct = Date.now(), idle = false;
     if(Date.now() - lastAct > IDLE_MS){ idle = true; return; }
     exchange();
   }, POLL_MS);
-  prune(); render(); exchange();"""
+  prune(); render(); exchange(); autoJoin();
+  window.addEventListener("hashchange", autoJoin);"""
 
 SH_STR = {
     "en": {"shareLive": "Share live with someone…", "shareHead": "Share this list live",
@@ -541,8 +553,10 @@ SH_STR = {
            "badCode": "That code doesn’t look right.", "notFound": "Code not found. Check it and try again.",
            "netErr": "Couldn’t reach the server. Try again.", "checking": "Checking…",
            "sharedLive": "Shared live", "copyCode": "Copy code", "copied": "Copied!", "stop": "Stop sharing",
-           "hint": "Changes appear on the other device within about 30 seconds while the app is open. Stopping keeps your copy on this device.",
-           "close": "Close"},
+           "hint": "Send the link or the code. Changes appear on the other device within about 30 seconds while the app is open. Stopping keeps your copy on this device.",
+           "close": "Close",
+           "textLink": "Text the link", "copyLink": "Copy link", "nativeShare": "Share…", "joinMsg": "Join my shared grocery list:",
+           "alreadySharing": "This device already shares a list. Stop sharing first to join another."},
     "fr": {"shareLive": "Partager en direct avec quelqu’un…", "shareHead": "Partager cette liste en direct",
            "explain": "Seules les personnes qui ont le code peuvent voir et modifier cette liste. Créez une liste, envoyez le code à l’autre personne, et elle le saisit sur son appareil.",
            "create": "Créer une liste partagée", "haveCode": "Vous avez déjà un code?", "codePh": "Saisir le code",
@@ -550,8 +564,10 @@ SH_STR = {
            "badCode": "Ce code ne semble pas valide.", "notFound": "Code introuvable. Vérifiez-le et réessayez.",
            "netErr": "Impossible de joindre le serveur. Réessayez.", "checking": "Vérification…",
            "sharedLive": "Partagée en direct", "copyCode": "Copier le code", "copied": "Copié!", "stop": "Arrêter le partage",
-           "hint": "Les changements apparaissent sur l’autre appareil en 30 secondes environ tant que l’application est ouverte. En arrêtant, vous gardez votre copie sur cet appareil.",
-           "close": "Fermer"},
+           "hint": "Envoyez le lien ou le code. Les changements apparaissent sur l’autre appareil en 30 secondes environ tant que l’application est ouverte. En arrêtant, vous gardez votre copie sur cet appareil.",
+           "close": "Fermer",
+           "textLink": "Texter le lien", "copyLink": "Copier le lien", "nativeShare": "Partager…", "joinMsg": "Joignez ma liste d’épicerie partagée :",
+           "alreadySharing": "Cet appareil partage déjà une liste. Arrêtez le partage avant d’en joindre une autre."},
 }
 
 HEAD_REDIRECT = ('<script>try{var l=JSON.parse(localStorage.getItem("dds-g-lang"));'
