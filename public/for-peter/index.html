@@ -763,7 +763,7 @@
   .rem-row input[type="checkbox"]{ accent-color:var(--teal); }
   .rem-sharebox{ border-color:var(--teal); }
 
-  /* Shared panels (Groceries + Reminders) get an amber outline and a badge so they stand apart from the personal ones */
+  /* Shared panels (Reminders) get an amber outline and a badge so they stand apart from the personal ones */
   .panel[data-shared]{ outline:2px solid #ff9f1c; outline-offset:-2px; box-shadow:0 0 0 1px rgba(255,159,28,.35), 0 0 12px rgba(255,159,28,.18); }
   .shared-tag{ margin-left:auto; margin-right:8px; flex:0 0 auto; font-style:normal; font-size:11px; font-weight:700; letter-spacing:0.02em; text-transform:none; white-space:nowrap;
     background:#ff9f1c; color:#2a1700; padding:2px 8px; border-radius:10px; }
@@ -881,10 +881,6 @@
             <div class="panel-head"><span>Shared Reminders</span><em class="shared-tag" title="Shared live with Julia">⇄ Shared</em><i class="panel-chevron">▾</i></div>
             <div class="panel-body scroll" id="reminders-body"></div>
           </section>
-        <section class="panel" data-accent="crimson" data-panel-key="groceries" data-shared="1" aria-label="Grocery list">
-          <div class="panel-head"><span>Groceries</span><em class="shared-tag" title="Shared live with Julia and Maria">⇄ Shared</em><i class="panel-chevron">▾</i></div>
-          <div class="panel-body scroll" id="grocery-body"></div>
-        </section>
         <section class="panel round-l" data-accent="violet" data-panel-key="podcasts" aria-label="Podcasts">
           <div class="panel-head">
             <span>Podcasts</span>
@@ -1005,7 +1001,6 @@
     wxCity: "dds-peter-wx-city",
     links: "dds-peter-links",
     todos: "dds-peter-todos",
-    groceries: "dds-pj-shared-groceries",
     reminders: "dds-pj-shared-reminders",
     railCollapse: "dds-peter-rail-collapse",
     captainsLog: "dds-peter-captains-log",
@@ -1215,7 +1210,6 @@
     { name: "Foodie Collection", url: "https://docdrewfood.netlify.app/" }
   ];
   var DEFAULT_TODOS = [];
-  var DEFAULT_GROCERIES = [];
   var DEFAULT_LOG = [
     { id: "seed-1", text: "Console fully operational. All systems nominal.", ts: new Date().toISOString() }
   ];
@@ -1278,7 +1272,7 @@
   }
 
   /* ============================================================
-     CLOUD SYNC — small cross-device sync for Tasks / Notes / Groceries,
+     CLOUD SYNC — small cross-device sync for Tasks / Notes / Reminders,
      backed by a tiny Netlify Blobs API (netlify/functions/sync.mts).
      localStorage stays the instant-paint local cache; on load, the
      server copy is pulled and -- if non-empty -- adopted as the source
@@ -1288,8 +1282,8 @@
      local write is also pushed to the server.
   ============================================================ */
   var SYNC_OWNER = "peter";
-  var SHARED_OWNER = "pj-shared";   // Groceries + Reminders: one list shared by Peter and Julia
-  function syncOwnerFor(collection){ return (collection === "groceries" || collection === "reminders") ? SHARED_OWNER : SYNC_OWNER; }
+  var SHARED_OWNER = "pj-shared";   // Reminders: one list shared by Peter and Julia
+  function syncOwnerFor(collection){ return (collection === "reminders") ? SHARED_OWNER : SYNC_OWNER; }
   function syncPull(collection){
     return getJSON("/api/sync?collection=" + collection + "&owner=" + syncOwnerFor(collection)).catch(function(){ return null; });
   }
@@ -4336,411 +4330,6 @@
   }
 
 
-  /* ============================================================
-     GROCERIES — add items, auto-sorted into shopping categories
-     by simple keyword matching (no network call). Tap an item to check
-     it off: by default checked items disappear (a "Show checked-off"
-     button brings them back so a misclick can be undone, and they are
-     cleaned out for good after a week). "Share" makes a short link to a
-     tidy checkbox page you can text to anyone.
-     Stored items keep a language-neutral category KEY (never the
-     translated label) so a shared list (see LS.groceries above)
-     renders with the right-language header no matter which page's
-     browser tab it's viewed from. On the joint Andrew/Sylvain list each
-     item also carries both an English ("en") and a French ("fr") version;
-     the English page shows "en", the French page shows "fr", and the
-     missing side is filled in automatically by /api/grocery-translate.
-  ============================================================ */
-  var groceryBody = $("grocery-body");
-  var groceries = readLS(LS.groceries, DEFAULT_GROCERIES);
-
-  var GROCERY_CATEGORIES = [
-    { key: "frozen", keywords: ["frozen","ice cream","popsicle","freezer","frozen pizza","frozen waffle","frozen vegetable","frozen fruit","frozen meal","frozen dinner","sorbet","gelato","hash brown","frozen fries","frozen nugget"] },
-    { key: "household", keywords: ["paper towel","toilet paper","napkin","foil","aluminum foil","plastic wrap","ziploc","zip lock","sandwich bag","storage bag","trash bag","garbage bag","detergent","laundry detergent","fabric softener","dryer sheet","dish soap","dishwasher pod","dishwasher detergent","soap","hand soap","sponge","cleaner","all-purpose cleaner","disinfectant","bleach","batteries","battery","light bulb","tissue","kleenex","laundry","air freshener","clothespin"] },
-    { key: "dairy", keywords: ["milk","almond milk","oat milk","soy milk","cashew milk","coconut milk","buttermilk","cheese","cheddar","mozzarella","parmesan","swiss cheese","feta","brie","gouda","provolone","string cheese","cream cheese","cottage cheese","ricotta","yogurt","yoghurt","butter","margarine","sour cream","half and half","heavy cream","whipping cream","creamer","kefir","ghee","egg"] },
-    { key: "meat", keywords: ["chicken","chicken breast","chicken thigh","chicken wing","ground beef","beef","steak","ribeye","sirloin","brisket","roast","pork","pork chop","ham","bacon","sausage","hot dog","bratwurst","turkey","lamb","veal","deli meat","cold cut","salami","pepperoni","prosciutto","meatball","fish","salmon","tuna","tilapia","cod","halibut","trout","swordfish","shrimp","prawn","crab","lobster","scallop","mussel","clam","oyster","squid","calamari","seafood","meat"] },
-    { key: "bakery", keywords: ["bread","sourdough","rye bread","bagel","baguette","dinner roll","roll","bun","hamburger bun","hot dog bun","muffin","croissant","tortilla","naan","pita","pastry","donut","doughnut","cake","pie","biscuit","scone","cinnamon roll","breadstick","loaf","loaves"] },
-    { key: "beverages", keywords: ["water","sparkling water","seltzer","juice","orange juice","apple juice","soda","pop","cola","beer","wine","coffee","tea","kombucha","lemonade","sports drink","energy drink","milkshake","smoothie","drink"] },
-    { key: "snacks", keywords: ["chips","tortilla chips","cracker","pretzel","popcorn","almonds","cashews","peanuts","pistachios","walnuts","nuts","trail mix","candy","chocolate","granola bar","protein bar","snack","cookie","jerky","dried fruit","raisin","fruit snack","rice cake"] },
-    { key: "produce", keywords: ["apple","banana","orange","grape","berr","cherr","lemon","lime","avocado","grapefruit","tangerine","clementine","mandarin","kiwi","mango","papaya","pineapple","watermelon","cantaloupe","honeydew","melon","peach","nectarine","pear","plum","apricot","fig","date","pomegranate","persimmon","guava","passion fruit","dragon fruit","lychee","starfruit","coconut","rhubarb","currant","plantain","tomato","potato","yam","sweet potato","onion","shallot","scallion","green onion","garlic","ginger","carrot","celery","lettuce","romaine","iceberg","arugula","spinach","kale","chard","collard","cabbage","bok choy","brussels sprout","broccoli","broccolini","cauliflower","cucumber","zucchini","squash","pumpkin","butternut","acorn squash","eggplant","aubergine","pepper","jalapeno","poblano","habanero","mushroom","portobello","shiitake","corn","green bean","snap pea","snow pea","pea","bean sprout","lentil","chickpea","edamame","artichoke","asparagus","beet","radish","turnip","parsnip","leek","fennel","okra","watercress","sprout","cilantro","parsley","basil","mint","dill","rosemary","thyme","sage","oregano","chive","tarragon","bay leaf","herb","salad","fruit","vegetable","veggies","produce"] },
-    { key: "pantry", keywords: ["rice","pasta","spaghetti","noodle","flour","sugar","brown sugar","powdered sugar","salt","oil","olive oil","vegetable oil","vinegar","sauce","pasta sauce","marinara","salsa","ketchup","mustard","mayo","mayonnaise","soup","canned tomato","canned bean","bean","cereal","oatmeal","oat","honey","maple syrup","jam","jelly","peanut butter","almond butter","nut butter","spice","seasoning","baking powder","baking soda","yeast","broth","stock","condiment","breadcrumb","stuffing","gravy","dressing","pickle","olives","applesauce","quinoa","couscous","tomato paste"] }
-  ];
-  var GROCERY_OTHER_KEY = "other";
-  var GROCERY_ORDER = GROCERY_CATEGORIES.map(function(c){ return c.key; }).concat([GROCERY_OTHER_KEY]);
-  var GROCERY_LABELS = {
-    frozen: "Frozen",
-    household: "Household",
-    dairy: "Dairy & Eggs",
-    meat: "Meat & Seafood",
-    bakery: "Bakery",
-    beverages: "Beverages",
-    snacks: "Snacks",
-    produce: "Produce",
-    pantry: "Pantry",
-    other: "Other"
-  };
-
-  function categorizeGrocery(text){
-    var lower = text.toLowerCase();
-    for(var i = 0; i < GROCERY_CATEGORIES.length; i++){
-      var cat = GROCERY_CATEGORIES[i];
-      for(var j = 0; j < cat.keywords.length; j++){
-        if(lower.indexOf(cat.keywords[j]) !== -1) return cat.key;
-      }
-    }
-    return GROCERY_OTHER_KEY;
-  }
-
-  var G_LANG = "en";          // which language this page shows
-  var G_TRANSLATE = false;     // joint Andrew/Sylvain list only: keep en + fr versions of every item
-  var G_FROM = "Peter";          // name shown on a shared link
-  var G_STR = {
-    placeholder: "Add an item…", add: "Add",
-    empty: "List is empty — add what you need above.",
-    allSet: "All set — nothing left to buy!",
-    toBuy: function(n){ return n + " to buy"; },
-    share: "Share", making: "Making link…",
-    showDone: function(n){ return "Show checked-off (" + n + ")"; },
-    hideDone: "Hide checked-off",
-    clearDone: "Clear checked-off",
-    doneHead: "Checked off",
-    linkReady: function(n){ return "Link ready · " + n + (n === 1 ? " item" : " items"); },
-    copyList: "Copy list", copiedList: "List copied!", text: "Text it", nativeShare: "Share…", copy: "Copy link", copied: "Copied!", close: "Close",
-    shareErr: "Couldn't make a link. Try again.", nothing: "Nothing to share yet.",
-    remove: "Remove",
-    shareTitle: "Grocery list",
-    shareMsg: function(n){ return "Grocery list (" + n + (n === 1 ? " item" : " items") + "):"; },
-    sortLocale: "en"
-  };
-  var G_OWNER = (typeof syncOwnerFor === "function") ? syncOwnerFor("groceries") : SYNC_OWNER;
-  var G_SYNC_URL = "/api/sync?collection=groceries&owner=" + G_OWNER;
-  var G_KEEP_DONE_MS = 7 * 24 * 3600 * 1000;   // checked-off items are cleaned out for good after a week
-  var groceryShowDone = false, groceryLastWrite = 0, groceryTried = {};
-  var groceryShareUrl = "", groceryShareMsg = "", groceryShareCount = 0, groceryShareBusy = false, groceryNote = "", groceryNoteTimer = null;
-  var groceryFocusInput = false;
-  var G_SHARE = { en: { msg: G_STR.shareMsg } };   // English only: no second language to share in
-  var G_OTHER_LABELS = {};
-  var groceryShareLang = "en";
-  function gTextIn(g, L){ return g.text; }
-
-  function gText(g){
-    if(G_TRANSLATE){ var t = (G_LANG === "fr") ? g.fr : g.en; if(t) return t; }
-    return g.text;
-  }
-  function gSave(){
-    groceryLastWrite = Date.now();
-    groceryShareUrl = "";            // a link made earlier no longer matches the list
-    writeLS(LS.groceries, groceries);
-    syncPush("groceries", groceries);
-  }
-  function gPrune(){
-    var now = Date.now();
-    groceries = groceries.filter(function(g){ return !(g.done && g.doneTs && now - g.doneTs > G_KEEP_DONE_MS); });
-  }
-  function gNote(msg){
-    groceryNote = msg;
-    clearTimeout(groceryNoteTimer);
-    groceryNoteTimer = setTimeout(function(){ groceryNote = ""; renderGroceries(); }, 4000);
-    renderGroceries();
-  }
-
-  /* ---- add (one item, or several separated by commas / new lines) ---- */
-  // Turns pasted text into items. Understands lists made by "Copy list": the "Grocery list (7 items):" header is skipped,
-  // "- " / "•" / "[ ]" bullets are stripped, and a category heading (either language) files the lines under it.
-  function gParse(raw){
-    raw = String(raw);
-    var multi = /\r|\n/.test(raw);
-    var lines = multi ? raw.split(/\r\n|\r|\n/) : [raw];
-    var headings = {};
-    [GROCERY_LABELS, G_OTHER_LABELS].forEach(function(map){
-      Object.keys(map).forEach(function(k){ headings[map[k].toLowerCase()] = k; });
-    });
-    var out = [], cat = null;
-    lines.forEach(function(line){
-      line = line.trim();
-      if(!line) return;
-      var bulleted = /^([-–—•*·▪◦☐☑✓]|\[[ xX]?\]|\d+[.)])\s*/.test(line);
-      line = line.replace(/^([-–—•*·▪◦☐☑✓]|\[[ xX]?\]|\d+[.)])\s*/, "").trim();
-      if(!line) return;
-      if(multi && /\(\d+\s+[^)]+\)\s*:?\s*$/.test(line) && !bulleted) return;   // "Grocery list (7 items):"
-      var h = line.replace(/\s*:\s*$/, "").toLowerCase();
-      if(multi && !bulleted && headings[h]){ cat = headings[h]; return; }
-      var pieces = multi ? [line] : line.split(/,\s+|;\s*/);
-      pieces.forEach(function(p){ p = p.trim(); if(p) out.push({ text: p, cat: cat }); });
-    });
-    return out;
-  }
-
-  function gAdd(raw){
-    var parts = gParse(raw);
-    if(!parts.length) return;
-    parts.forEach(function(part, i){
-      var text = part.text;
-      var lower = text.toLowerCase();
-      var dup = groceries.filter(function(g){
-        return [g.text, g.en, g.fr].some(function(v){ return v && String(v).toLowerCase() === lower; });
-      })[0];
-      if(dup){ if(dup.done){ dup.done = false; delete dup.doneTs; } return; }   // already listed: just un-check it
-      var item = { id: "g" + Date.now() + "-" + i + Math.random().toString(36).slice(2, 5), text: text, category: part.cat || categorizeGrocery(text) };
-      if(G_TRANSLATE) item[G_LANG] = text;   // what was typed is the page's own language; the other side is filled in below
-      groceries.push(item);
-    });
-    gSave();
-    groceryFocusInput = true;
-    renderGroceries();
-    gTranslatePending();
-  }
-
-  /* ---- English <-> French for the joint list ---- */
-  function gTranslatePending(){
-    if(!G_TRANSLATE) return;
-    var need = groceries.filter(function(g){ return (!g.en || !g.fr) && !groceryTried[g.id]; }).slice(0, 40);
-    if(!need.length) return;
-    need.forEach(function(g){ groceryTried[g.id] = true; });
-    fetch("/api/grocery-translate", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ items: need.map(function(g){ return { id: g.id, text: g.text }; }) })
-    }).then(function(r){ return r.ok ? r.json() : []; }).then(function(res){
-      if(!Array.isArray(res) || !res.length) return;
-      var changed = false;
-      res.forEach(function(t){
-        var g = groceries.filter(function(x){ return x.id === t.id; })[0];
-        if(!g) return;
-        if(!g.en){ g.en = t.en; changed = true; }
-        if(!g.fr){ g.fr = t.fr; changed = true; }
-        if(g.category === GROCERY_OTHER_KEY){
-          var c = categorizeGrocery(gText(g));
-          if(c !== GROCERY_OTHER_KEY) g.category = c;
-        }
-      });
-      if(changed){ gSave(); renderGroceries(); }
-    }).catch(function(){ /* offline or no key: the item just keeps showing as typed */ });
-  }
-
-  /* ---- share: snapshot -> short link -> text / copy ---- */
-  function gShare(){
-    if(groceryShareBusy) return;
-    var open = groceries.filter(function(g){ return !g.done; });
-    if(!open.length){ gNote(G_STR.nothing); return; }
-    var by = {};
-    open.forEach(function(g){
-      var k = (g.category && GROCERY_LABELS[g.category]) ? g.category : GROCERY_OTHER_KEY;
-      (by[k] = by[k] || []).push(gText(g));
-    });
-    var groups = GROCERY_ORDER.filter(function(k){ return by[k]; }).map(function(k){
-      return { label: GROCERY_LABELS[k], items: by[k].sort(function(a, b){ return a.localeCompare(b, G_STR.sortLocale); }) };
-    });
-    groceryShareBusy = true; groceryNote = ""; renderGroceries();
-    fetch("/api/grocery-share", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ lang: G_LANG, title: G_STR.shareTitle, from: G_FROM, groups: groups })
-    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); }).then(function(res){
-      groceryShareBusy = false;
-      if(!res.ok || !res.d || !res.d.id) throw new Error("no id");
-      groceryShareUrl = location.origin + "/l/" + res.d.id;
-      groceryShareCount = open.length;
-      groceryShareMsg = G_STR.shareMsg(open.length);
-      renderGroceries();
-    }).catch(function(){ groceryShareBusy = false; gNote(G_STR.shareErr); });
-  }
-  function gCopy(text, btn, label, doneLabel){
-    label = label || G_STR.copy; doneLabel = doneLabel || G_STR.copied;
-    function ok(){ btn.textContent = doneLabel; setTimeout(function(){ btn.textContent = label; }, 1600); }
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.setAttribute("readonly", "");
-      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
-      document.body.appendChild(ta); ta.focus(); ta.select();
-      try{ if(document.execCommand("copy")) ok(); }catch(e){}
-      document.body.removeChild(ta);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok).catch(fallback); }
-    else fallback();
-  }
-  // The open items as plain text, grouped under their category headings (in the chosen share language).
-  function gListText(){
-    var L = groceryShareLang, by = {};
-    groceries.filter(function(g){ return !g.done; }).forEach(function(g){
-      var k = (g.category && GROCERY_LABELS[g.category]) ? g.category : GROCERY_OTHER_KEY;
-      (by[k] = by[k] || []).push(gTextIn(g, L));
-    });
-    var n = 0, blocks = [];
-    GROCERY_ORDER.forEach(function(k){
-      if(!by[k]) return;
-      n += by[k].length;
-      var label = (L === G_LANG ? GROCERY_LABELS : G_OTHER_LABELS)[k];
-      blocks.push(label + "\n" + by[k].sort(function(a, b){ return a.localeCompare(b, L); }).map(function(x){ return "- " + x; }).join("\n"));
-    });
-    return G_SHARE[L].msg(n) + "\n\n" + blocks.join("\n\n");
-  }
-
-  /* ---- render ---- */
-  function gRow(g){
-    var row = el("label", "grocery-row" + (g.done ? " done" : ""));
-    row.innerHTML = '<input type="checkbox"' + (g.done ? " checked" : "") + '><span class="grocery-text">' + escapeHtml(gText(g)) +
-      '</span><button type="button" class="grocery-del" aria-label="' + escapeHtml(G_STR.remove) + '" title="' + escapeHtml(G_STR.remove) + '">✕</button>';
-    row.querySelector("input").addEventListener("change", function(){
-      var now = this.checked;
-      function apply(){
-        g.done = now;
-        if(now) g.doneTs = Date.now(); else delete g.doneTs;
-        gSave(); renderGroceries();
-      }
-      if(now && !groceryShowDone){ row.classList.add("leaving"); setTimeout(apply, 280); }   // fade out, then it's gone
-      else apply();
-    });
-    row.querySelector(".grocery-del").addEventListener("click", function(e){
-      e.preventDefault(); e.stopPropagation();
-      groceries = groceries.filter(function(x){ return x.id !== g.id; });
-      gSave(); renderGroceries();
-    });
-    return row;
-  }
-
-  function renderGroceries(){
-    var oldInput = $("grocery-input");
-    var keepVal = oldInput ? oldInput.value : "";
-    var hadFocus = groceryFocusInput || (oldInput && document.activeElement === oldInput);
-    groceryFocusInput = false;
-    groceryBody.innerHTML = "";
-
-    var open = groceries.filter(function(g){ return !g.done; });
-    var done = groceries.filter(function(g){ return g.done; });
-
-    var addRow = el("div", "grocery-add");
-    addRow.innerHTML = '<input type="text" id="grocery-input" autocomplete="off" enterkeyhint="done" placeholder="' + escapeHtml(G_STR.placeholder) + '"><button type="button" id="grocery-add-btn">' + escapeHtml(G_STR.add) + '</button>';
-    groceryBody.appendChild(addRow);
-    var input = addRow.querySelector("input");
-    input.value = keepVal;
-    function submit(){ var v = input.value; input.value = ""; gAdd(v); }
-    addRow.querySelector("button").addEventListener("click", submit);
-    input.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); submit(); } });
-    // A pasted multi-line list (e.g. from "Copy list" or a note) is imported whole instead of being squashed onto one line.
-    input.addEventListener("paste", function(e){
-      var txt = (e.clipboardData || window.clipboardData).getData("text");
-      if(txt && /\r|\n/.test(txt.trim())){ e.preventDefault(); gAdd(txt); }
-    });
-
-    if(open.length === 0){
-      var empty = el("div", "grocery-empty");
-      empty.textContent = groceries.length ? G_STR.allSet : G_STR.empty;
-      groceryBody.appendChild(empty);
-    } else {
-      var sum = el("div", "grocery-summary");
-      sum.textContent = G_STR.toBuy(open.length);
-      groceryBody.appendChild(sum);
-      var byCategory = {};
-      open.forEach(function(g){
-        var key = (g.category && GROCERY_LABELS[g.category]) ? g.category : GROCERY_OTHER_KEY;
-        (byCategory[key] = byCategory[key] || []).push(g);
-      });
-      GROCERY_ORDER.forEach(function(key){
-        var items = byCategory[key];
-        if(!items || items.length === 0) return;
-        var head = el("div", "grocery-category");
-        head.textContent = GROCERY_LABELS[key];
-        groceryBody.appendChild(head);
-        items.forEach(function(g){ groceryBody.appendChild(gRow(g)); });
-      });
-    }
-
-    if(groceryShowDone && done.length){
-      var dh = el("div", "grocery-category");
-      dh.textContent = G_STR.doneHead;
-      groceryBody.appendChild(dh);
-      done.forEach(function(g){ groceryBody.appendChild(gRow(g)); });
-    }
-
-    var actions = el("div", "grocery-actions");
-    if(open.length){
-      var sb = el("button", "grocery-btn primary");
-      sb.type = "button"; sb.textContent = groceryShareBusy ? G_STR.making : G_STR.share; sb.disabled = groceryShareBusy;
-      sb.addEventListener("click", gShare);
-      actions.appendChild(sb);
-    }
-    if(done.length){
-      var tb = el("button", "grocery-btn");
-      tb.type = "button"; tb.textContent = groceryShowDone ? G_STR.hideDone : G_STR.showDone(done.length);
-      tb.addEventListener("click", function(){ groceryShowDone = !groceryShowDone; renderGroceries(); });
-      actions.appendChild(tb);
-    }
-    if(groceryShowDone && done.length){
-      var cb = el("button", "grocery-btn");
-      cb.type = "button"; cb.textContent = G_STR.clearDone;
-      cb.addEventListener("click", function(){
-        groceries = groceries.filter(function(g){ return !g.done; });
-        gSave(); renderGroceries();
-      });
-      actions.appendChild(cb);
-    }
-    if(actions.childNodes.length) groceryBody.appendChild(actions);
-
-    if(groceryShareUrl){
-      var box = el("div", "grocery-sharebox");
-      var smsBody = groceryShareMsg + "\n" + groceryShareUrl;
-      box.innerHTML = '<div class="grocery-sharehead"><span>' + escapeHtml(G_STR.linkReady(groceryShareCount)) + '</span><button type="button" aria-label="' + escapeHtml(G_STR.close) + '" title="' + escapeHtml(G_STR.close) + '">✕</button></div>' +
-        '<input type="text" readonly id="grocery-share-url" value="' + escapeHtml(groceryShareUrl) + '">' +
-        '<div class="grocery-actions" style="margin-top:8px"><a class="grocery-btn primary" href="sms:?&amp;body=' + encodeURIComponent(smsBody) + '">' + escapeHtml(G_STR.text) + '</a></div>';
-      var bActions = box.querySelector(".grocery-actions");
-      if(navigator.share){
-        var nb = el("button", "grocery-btn");
-        nb.type = "button"; nb.textContent = G_STR.nativeShare;
-        nb.addEventListener("click", function(){ navigator.share({ text: groceryShareMsg, url: groceryShareUrl }).catch(function(){}); });
-        bActions.appendChild(nb);
-      }
-      var cpb = el("button", "grocery-btn");
-      cpb.type = "button"; cpb.textContent = G_STR.copy;
-      cpb.addEventListener("click", function(){ gCopy(groceryShareMsg + " " + groceryShareUrl, cpb); });
-      bActions.appendChild(cpb);
-      var clb = el("button", "grocery-btn");
-      clb.type = "button"; clb.textContent = G_STR.copyList;
-      clb.addEventListener("click", function(){ gCopy(gListText(), clb, G_STR.copyList, G_STR.copiedList); });
-      bActions.appendChild(clb);
-      box.querySelector(".grocery-sharehead button").addEventListener("click", function(){ groceryShareUrl = ""; renderGroceries(); });
-      box.querySelector("input").addEventListener("focus", function(){ this.select(); });
-      groceryBody.appendChild(box);
-    }
-    if(groceryNote){
-      var note = el("div", "grocery-note");
-      note.textContent = groceryNote;
-      groceryBody.appendChild(note);
-    }
-
-    if(hadFocus){ input.focus(); try{ input.setSelectionRange(input.value.length, input.value.length); }catch(e){} }
-  }
-
-  /* ---- load + keep fresh across devices ----
-     The server copy is the shared truth: pull on load, whenever the tab comes back into view,
-     and once a minute while it is open, so an item added on one device (and its French/English
-     version) shows up on the other. "x-sync-exists" lets an emptied list stay empty instead of
-     being refilled from a stale device. */
-  function groceryRefresh(initial){
-    fetch(G_SYNC_URL, { cache: "no-store" }).then(function(r){
-      if(!r.ok) return null;
-      var exists = r.headers.get("x-sync-exists") === "1";
-      return r.json().then(function(items){ return { exists: exists, items: items }; });
-    }).then(function(remote){
-      if(!remote || !Array.isArray(remote.items)) return;
-      if(Date.now() - groceryLastWrite < 4000) return;   // don't clobber a change that was just made here
-      if(remote.items.length > 0 || remote.exists){
-        if(JSON.stringify(remote.items) !== JSON.stringify(groceries)){
-          groceries = remote.items; gPrune();
-          writeLS(LS.groceries, groceries);
-          renderGroceries();
-        }
-      } else if(initial && groceries.length > 0){
-        syncPush("groceries", groceries);   // server never had a list: seed it from this device
-      }
-      gTranslatePending();
-    }).catch(function(){});
-  }
-  function refreshShared(){ if(!document.hidden){ groceryRefresh(false); reminderRefresh(false); } }
-  document.addEventListener("visibilitychange", refreshShared);
-  window.addEventListener("focus", refreshShared);
-  setInterval(refreshShared, 8000);   // Groceries + Reminders are shared live between Peter and Julia
-  gPrune();
 
   /* ============================================================
      SHARED REMINDERS — one list shared in real time by Aviva and Andrea
@@ -5108,10 +4697,8 @@
     renderFx();
     renderLinks();
     renderTodos();
-    renderGroceries();
     renderLog();
     syncBootstrap("todos", function(){ return todos; }, function(v){ todos = v; writeLS(LS.todos, todos); }, renderTodos);
-    groceryRefresh(true);
     renderReminders();
     reminderRefresh(true);
     syncBootstrap("log", function(){ return captainsLog; }, function(v){ captainsLog = v; writeLS(LS.captainsLog, captainsLog); }, renderLog);
@@ -5153,5 +4740,6 @@
   init();
 })();
 </script>
+<script src="/console-studio.js?v=1" defer></script>
 </body>
 </html>
