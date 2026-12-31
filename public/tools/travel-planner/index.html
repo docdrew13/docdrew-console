@@ -1224,12 +1224,12 @@ const SEED_STATE_EN = {
       "id": "id-f0gemsw5z99a",
       "name": "Canadian Rockies",
       "destination": "Canadian Rockies: Vancouver to Calgary",
-      "startDate": "2027-08-16",
-      "endDate": "2027-08-31",
+      "startDate": "2027-08-18",
+      "endDate": "2027-08-24",
       "travelers": "5",
       "departureAirport": "YUL",
       "cabinClass": "premium",
-      "notes": "PRICES AT A GLANCE (CAD, party of 5, researched Dec 31, 2026)\n\nEntered in the Itinerary: 5-day Vancouver to Calgary package (Key West Tours), Rocky Mountaineer GoldLeaf, standard hotels, 3 rooms: 2 doubles + 1 single.\n- Package: 4 x $6,358 (double) + 1 x $7,458 (single) = $32,890\n- GST 5%: $1,645\n- Total: $34,535, or $6,907 per person on average\n- With GST: $6,676 per person sharing a double, $7,831 for the person in the single\n\nOTHER VERSIONS OF THE SAME PACKAGE (before GST / GST / total)\n1 double + 1 triple room:\n- SilverLeaf, standard hotels: $25,340 / $1,267 / $26,607\n- GoldLeaf, standard hotels: $31,190 / $1,560 / $32,750\n- SilverLeaf, Fairmont hotels: $35,490 / $1,775 / $37,265\n- GoldLeaf, Fairmont hotels: $41,340 / $2,067 / $43,407\n2 doubles + 1 single room:\n- SilverLeaf, standard hotels: $27,040 / $1,352 / $28,392\n- GoldLeaf, standard hotels: $32,890 / $1,645 / $34,535 (entered)\n- SilverLeaf, Fairmont hotels: $40,790 / $2,040 / $42,830\n- GoldLeaf, Fairmont hotels: $46,640 / $2,332 / $48,972\n\nTo switch versions, change the package and GST amounts on Day 3 of the Itinerary.\n\nNOT IN THE TOTAL YET (not priced): flights, 2 hotel nights in Vancouver, 1 hotel night in Calgary, meals not included, gratuities off the train.\n\nCHECK BEFORE BOOKING: these are the operator's \"starting\" rates for 2027, so August may cost more. GST is calculated here at 5%, assuming the listed rates are before tax. Ask for a written quote with taxes, named hotels and cancellation terms.\n\nDATES: the package leaves Vancouver Aug 17, 20, 24 and 27 within the Aug 16-31 window. The itinerary uses Aug 20.",
+      "notes": "OFFICIAL QUOTE: Fresh Tracks Canada, Dec 31, 2026\n\"Vancouver and Banff Extended Getaway - Classic/GoldLeaf (3 rooms)\", Aug 18-24, 2027 (7 days, 6 nights)\n\nPRICE FOR 5 PEOPLE (quoted in US dollars; CAD at 1.4426, Bank of Canada, Dec 30, 2026)\n- Package: US$5,940 x 5 = US$29,700, about CA$42,845\n- Taxes: US$297 x 5 = US$1,485, about CA$2,142\n- Total: US$31,185, about CA$44,987\n- Per person: US$6,237, about CA$8,997\nAll dollar amounts in the planner's cost fields are Canadian. The Canadian total will move with the exchange rate until it is paid.\n\nINCLUDED\n- Vancouver: 2 nights, Hyatt Regency Vancouver\n- Transfer from the Vancouver hotel to the train station\n- Rocky Mountaineer, 2 days, Vancouver to Banff, GoldLeaf, with 2 breakfasts and 2 lunches\n- Kamloops: 1 night, hotel assigned by Rocky Mountaineer (two or three stars)\n- Coach from the Banff station to the hotel\n- Banff: 2 nights, Banff Caribou Lodge & Spa\n- Moraine Lake and Lake Louise tour\n- Banff tour in a vintage-style open-top vehicle\n- Coach from Banff to Calgary\n- Calgary: 1 night, Sandman Hotel Calgary City Centre\n\nNOT INCLUDED\n- Airfare\n- Airport transportation in Vancouver and Calgary\n- Meals other than the 4 on the train\n- Tips for hotel, tour and transfer staff\n- Trip cancellation and medical insurance (ask Fresh Tracks for a quote)\n\nCONFIRM BEFORE BOOKING\n- That the price is for 5 people in 2 doubles + 1 single. The quote says \"3 rooms\" but gives neither the number of people nor the room split.\n- Bed types in each hotel. The quote mentions a \"Standard (2 Queens)\" room, apparently in Calgary.\n- Whether it can be charged in Canadian dollars.\n- Deposit, final payment date and cancellation terms. The quote does not state them.\n\nCONTACT: Greg Arsenault, Vacation Advisor, greg@freshtrackscanada.com, 1 888 304 2131\n\nEARLIER ESTIMATE, FOR COMPARISON\nKey West Tours, 5 days and 4 nights, GoldLeaf, standard hotels, 2 doubles + 1 single: CA$34,535 with GST. It was a website starting rate, not a quote. It had no Vancouver or Calgary hotels, and included a Lake Louise night and the Icefields Parkway, which this quote does not.",
       "days": [
         {
           "id": "crd1",
@@ -1238,10 +1238,33 @@ const SEED_STATE_EN = {
           "activities": [
             {
               "id": "cra1",
+              "time": "Cost",
+              "title": "Fresh Tracks package, 5 people, in CAD",
+              "location": "Quoted: US$29,700",
+              "notes": "US$5,940 x 5 = US$29,700, converted at 1.4426. Covers hotels, GoldLeaf train, tours and coaches for the whole trip.",
+              "estCost": "42845"
+            },
+            {
+              "id": "cra2",
+              "time": "Taxes",
+              "title": "Taxes on the package, in CAD",
+              "location": "Quoted: US$1,485",
+              "notes": "US$297 x 5. Total with taxes: US$31,185, about CA$44,987.",
+              "estCost": "2142"
+            },
+            {
+              "id": "cra3",
               "time": "Day",
               "title": "Fly Montreal (YUL) → Vancouver (YVR)",
               "location": "Nonstop: Air Canada or Porter",
-              "notes": "Not priced yet. Book as one multi-city ticket with the Calgary → Montreal return."
+              "notes": "Not included, not priced yet. Arrange your own ride to the hotel."
+            },
+            {
+              "id": "cra4",
+              "time": "Night",
+              "title": "Overnight: Hyatt Regency Vancouver",
+              "location": "3 rooms",
+              "notes": "Downtown; heated outdoor pool, spa, fitness centre. Included in the package."
             }
           ]
         },
@@ -1251,11 +1274,18 @@ const SEED_STATE_EN = {
           "label": "Day 2 - Thu",
           "activities": [
             {
-              "id": "cra2",
+              "id": "cra5",
               "time": "Full day",
               "title": "Free day in Vancouver",
-              "location": "Vancouver",
-              "notes": "Buffer against flight delays before the train."
+              "location": "Gastown, Yaletown, Stanley Park, Grouse Mountain, Capilano",
+              "notes": "Activities are not included."
+            },
+            {
+              "id": "cra6",
+              "time": "Night",
+              "title": "Overnight: Hyatt Regency Vancouver",
+              "location": "3 rooms",
+              "notes": "Included in the package."
             }
           ]
         },
@@ -1265,27 +1295,25 @@ const SEED_STATE_EN = {
           "label": "Day 3 - Fri",
           "activities": [
             {
-              "id": "cra3",
-              "time": "Package cost",
-              "title": "Rocky Mountaineer GoldLeaf package, 5 days, 5 people",
-              "location": "Vancouver → Kamloops → Lake Louise → Banff → Calgary",
-              "notes": "Before tax: 3 rooms (2 doubles + 1 single): 4 x $6,358 + 1 x $7,458 = $32,890. Covers the train, 4 hotel nights, 5 breakfasts, 3 lunches and the coach to Calgary. \"Starting\" rate; confirm for August.",
-              "estCost": "32890"
+              "id": "cra7",
+              "time": "Morning",
+              "title": "Transfer from hotel to train station",
+              "location": "Vancouver",
+              "notes": "Included in the package."
             },
             {
-              "id": "cra4",
-              "time": "Tax",
-              "title": "GST 5% on the package",
-              "location": "",
-              "notes": "5% of $32,890 = $1,644.50, rounded. Package with tax: $34,535, or $6,907 per person on average.",
-              "estCost": "1645"
-            },
-            {
-              "id": "cra5",
+              "id": "cra8",
               "time": "Full day",
-              "title": "Train day 1: Vancouver → Kamloops",
-              "location": "Fraser Valley and Fraser Canyon",
-              "notes": "Breakfast and lunch on board. Included in the package (cost on Day 3)."
+              "title": "Rocky Mountaineer GoldLeaf: Vancouver → Kamloops",
+              "location": "Fraser Valley, Hell's Gate",
+              "notes": "Assigned dome seats. Breakfast and lunch on board. Included in the package."
+            },
+            {
+              "id": "cra9",
+              "time": "Night",
+              "title": "Overnight: Kamloops, hotel assigned by Rocky Mountaineer",
+              "location": "3 rooms",
+              "notes": "Two or three stars. Included in the package."
             }
           ]
         },
@@ -1295,11 +1323,18 @@ const SEED_STATE_EN = {
           "label": "Day 4 - Sat",
           "activities": [
             {
-              "id": "cra6",
+              "id": "cra10",
               "time": "Full day",
-              "title": "Train day 2: Kamloops → Lake Louise",
-              "location": "Through the Rockies",
-              "notes": "Breakfast and lunch on board. Included in the package (cost on Day 3)."
+              "title": "Rocky Mountaineer GoldLeaf: Kamloops → Banff",
+              "location": "Craigellachie, Spiral Tunnels",
+              "notes": "Breakfast and lunch on board; coach from the station to the hotel. Included in the package."
+            },
+            {
+              "id": "cra11",
+              "time": "Night",
+              "title": "Overnight: Banff Caribou Lodge & Spa",
+              "location": "3 rooms",
+              "notes": "Short walk from downtown Banff. Included in the package."
             }
           ]
         },
@@ -1309,11 +1344,18 @@ const SEED_STATE_EN = {
           "label": "Day 5 - Sun",
           "activities": [
             {
-              "id": "cra7",
+              "id": "cra12",
               "time": "Full day",
-              "title": "Icefields Parkway and Columbia Icefield → Banff",
-              "location": "Lake Louise to Banff",
-              "notes": "Included in the package (cost on Day 3). Ice Explorer and Glacier Skywalk are listed as included; confirm for this departure."
+              "title": "Moraine Lake and Lake Louise tour",
+              "location": "From Banff",
+              "notes": "Included in the package."
+            },
+            {
+              "id": "cra13",
+              "time": "Night",
+              "title": "Overnight: Banff Caribou Lodge & Spa",
+              "location": "3 rooms",
+              "notes": "Included in the package."
             }
           ]
         },
@@ -1323,11 +1365,25 @@ const SEED_STATE_EN = {
           "label": "Day 6 - Mon",
           "activities": [
             {
-              "id": "cra8",
-              "time": "Full day",
-              "title": "Banff National Park sights",
-              "location": "Johnston Canyon, Lake Louise, Moraine Lake, Bow Falls",
-              "notes": "Included in the package (cost on Day 3). Confirm whether the Banff Gondola is included; the operator lists it both as included and as optional."
+              "id": "cra14",
+              "time": "Morning",
+              "title": "Banff open-top vehicle tour",
+              "location": "Surprise Corner, Vermilion Viewpoint, Tunnel Mountain, Mount Norquay",
+              "notes": "Included in the package."
+            },
+            {
+              "id": "cra15",
+              "time": "Afternoon",
+              "title": "Coach Banff → Calgary",
+              "location": "",
+              "notes": "Included in the package."
+            },
+            {
+              "id": "cra16",
+              "time": "Night",
+              "title": "Overnight: Sandman Hotel Calgary City Centre",
+              "location": "3 rooms",
+              "notes": "Beside the light rail line; restaurant, fitness centre, Wi-Fi. Included in the package."
             }
           ]
         },
@@ -1337,25 +1393,11 @@ const SEED_STATE_EN = {
           "label": "Day 7 - Tue",
           "activities": [
             {
-              "id": "cra9",
-              "time": "Morning",
-              "title": "Coach Banff → Calgary",
-              "location": "About 2.5 hours, then free time downtown",
-              "notes": "Included in the package (cost on Day 3)."
-            }
-          ]
-        },
-        {
-          "id": "crd8",
-          "date": "2027-08-25",
-          "label": "Day 8 - Wed",
-          "activities": [
-            {
-              "id": "cra10",
+              "id": "cra17",
               "time": "Day",
               "title": "Fly Calgary (YYC) → Montreal (YUL)",
               "location": "Nonstop: Air Canada, Porter or WestJet",
-              "notes": "Not priced yet."
+              "notes": "Not included, not priced yet. Arrange your own ride to the airport."
             }
           ]
         }
@@ -1363,6 +1405,18 @@ const SEED_STATE_EN = {
       "bookings": [
         {
           "id": "crb1",
+          "type": "train",
+          "title": "Package: Vancouver and Banff Extended Getaway, GoldLeaf",
+          "confirmation": "",
+          "date": "2027-08-18",
+          "time": "",
+          "provider": "Fresh Tracks Canada",
+          "link": "",
+          "notes": "Quote of Dec 31, 2026, not booked. US$29,700 + US$1,485 taxes = US$31,185, about CA$44,987. Cost captured on the Itinerary tab, Day 1. Greg Arsenault, greg@freshtrackscanada.com, 1 888 304 2131.",
+          "estCost": "0"
+        },
+        {
+          "id": "crb2",
           "type": "flight",
           "title": "Flight YUL → YVR (5 travelers)",
           "confirmation": "",
@@ -1370,29 +1424,30 @@ const SEED_STATE_EN = {
           "time": "",
           "provider": "Air Canada / Porter",
           "link": "",
-          "notes": "Not priced yet. Buy only once the train is confirmed."
+          "notes": "Not priced yet. Buy only once the package is confirmed."
         },
         {
-          "id": "crb4",
+          "id": "crb3",
           "type": "hotel",
           "title": "Vancouver hotel, 2 nights, 3 rooms",
           "confirmation": "",
           "date": "2027-08-18",
           "time": "",
-          "provider": "Suggested: Fairmont Waterfront",
+          "provider": "Hyatt Regency Vancouver",
           "link": "",
-          "notes": "3 rooms: 2 doubles + 1 single. Not priced yet. Enter the nightly total for all 3 rooms on the Stops tab only, so it counts once."
+          "notes": "3 rooms: 2 doubles + 1 single (confirm the split). Included in the Fresh Tracks package (cost on the Itinerary tab, Day 1).",
+          "estCost": "0"
         },
         {
-          "id": "crb2",
+          "id": "crb4",
           "type": "train",
-          "title": "Rocky Mountaineer package, Vancouver → Calgary",
+          "title": "Rocky Mountaineer GoldLeaf, Vancouver → Banff, 2 days",
           "confirmation": "",
           "date": "2027-08-20",
           "time": "",
-          "provider": "Key West Travel & Tours",
-          "link": "https://keywesttravelandtours.com/rockies-southern-rail-excursion-eastbound/",
-          "notes": "3 rooms: 2 doubles + 1 single. $32,890 + $1,645 GST = $34,535. Cost captured on the Itinerary tab, Day 3.",
+          "provider": "Rocky Mountaineer",
+          "link": "",
+          "notes": "Included in the Fresh Tracks package (cost on the Itinerary tab, Day 1).",
           "estCost": "0"
         },
         {
@@ -1404,54 +1459,79 @@ const SEED_STATE_EN = {
           "time": "",
           "provider": "Assigned by Rocky Mountaineer",
           "link": "",
-          "notes": "3 rooms: 2 doubles + 1 single. Included in the package (cost on the Itinerary tab, Day 3).",
+          "notes": "3 rooms: 2 doubles + 1 single (confirm the split). Included in the Fresh Tracks package (cost on the Itinerary tab, Day 1).",
           "estCost": "0"
         },
         {
           "id": "crb6",
           "type": "hotel",
-          "title": "Lake Louise hotel, 1 night, 3 rooms",
+          "title": "Banff hotel, 2 nights, 3 rooms",
           "confirmation": "",
           "date": "2027-08-21",
           "time": "",
-          "provider": "Lake Louise Inn",
+          "provider": "Banff Caribou Lodge & Spa",
           "link": "",
-          "notes": "3 rooms: 2 doubles + 1 single. Included in the package (cost on the Itinerary tab, Day 3).",
+          "notes": "3 rooms: 2 doubles + 1 single (confirm the split). Included in the Fresh Tracks package (cost on the Itinerary tab, Day 1).",
           "estCost": "0"
         },
         {
           "id": "crb7",
-          "type": "hotel",
-          "title": "Banff hotel, 2 nights, 3 rooms",
+          "type": "activity",
+          "title": "Moraine Lake and Lake Louise tour",
           "confirmation": "",
           "date": "2027-08-22",
           "time": "",
-          "provider": "Aspen Lodge or similar",
+          "provider": "Fresh Tracks Canada",
           "link": "",
-          "notes": "3 rooms: 2 doubles + 1 single. Included in the package (cost on the Itinerary tab, Day 3).",
+          "notes": "Included in the Fresh Tracks package (cost on the Itinerary tab, Day 1).",
           "estCost": "0"
         },
         {
           "id": "crb8",
+          "type": "activity",
+          "title": "Banff open-top vehicle tour",
+          "confirmation": "",
+          "date": "2027-08-23",
+          "time": "",
+          "provider": "Fresh Tracks Canada",
+          "link": "",
+          "notes": "Included in the Fresh Tracks package (cost on the Itinerary tab, Day 1).",
+          "estCost": "0"
+        },
+        {
+          "id": "crb9",
+          "type": "other",
+          "title": "Coach Banff → Calgary",
+          "confirmation": "",
+          "date": "2027-08-23",
+          "time": "",
+          "provider": "Fresh Tracks Canada",
+          "link": "",
+          "notes": "Included in the Fresh Tracks package (cost on the Itinerary tab, Day 1).",
+          "estCost": "0"
+        },
+        {
+          "id": "crb10",
           "type": "hotel",
           "title": "Calgary hotel, 1 night, 3 rooms",
           "confirmation": "",
-          "date": "2027-08-24",
+          "date": "2027-08-23",
           "time": "",
-          "provider": "Suggested: Fairmont Palliser",
+          "provider": "Sandman Hotel Calgary City Centre",
           "link": "",
-          "notes": "3 rooms: 2 doubles + 1 single. Not priced yet. Enter the nightly total for all 3 rooms on the Stops tab only, so it counts once."
+          "notes": "3 rooms: 2 doubles + 1 single (confirm the split). Included in the Fresh Tracks package (cost on the Itinerary tab, Day 1).",
+          "estCost": "0"
         },
         {
-          "id": "crb3",
+          "id": "crb11",
           "type": "flight",
           "title": "Flight YYC → YUL (5 travelers)",
           "confirmation": "",
-          "date": "2027-08-25",
+          "date": "2027-08-24",
           "time": "",
           "provider": "Air Canada / Porter / WestJet",
           "link": "",
-          "notes": "Not priced yet."
+          "notes": "Not priced yet. Buy only once the package is confirmed."
         }
       ],
       "transportModes": [
@@ -1473,8 +1553,8 @@ const SEED_STATE_EN = {
           "location": "Vancouver",
           "date": "2027-08-18",
           "nights": "2",
-          "estNightlyCost": "",
-          "notes": "3 rooms: 2 doubles + 1 single. Suggested: Fairmont Waterfront. Not priced yet."
+          "estNightlyCost": "0",
+          "notes": "Hyatt Regency Vancouver. 3 rooms: 2 doubles + 1 single (confirm the split). Included in the Fresh Tracks package (cost on the Itinerary tab, Day 1)."
         },
         {
           "id": "crw2",
@@ -1482,31 +1562,23 @@ const SEED_STATE_EN = {
           "date": "2027-08-20",
           "nights": "1",
           "estNightlyCost": "0",
-          "notes": "3 rooms: 2 doubles + 1 single. Hotel assigned by Rocky Mountaineer. Included in the package (cost on Day 3)."
+          "notes": "Hotel assigned by Rocky Mountaineer. 3 rooms: 2 doubles + 1 single (confirm the split). Included in the Fresh Tracks package (cost on the Itinerary tab, Day 1)."
         },
         {
           "id": "crw3",
-          "location": "Lake Louise",
+          "location": "Banff",
           "date": "2027-08-21",
-          "nights": "1",
+          "nights": "2",
           "estNightlyCost": "0",
-          "notes": "3 rooms: 2 doubles + 1 single. Lake Louise Inn; paid upgrade to Fairmont Chateau Lake Louise available. Included in the package (cost on Day 3)."
+          "notes": "Banff Caribou Lodge & Spa. 3 rooms: 2 doubles + 1 single (confirm the split). Included in the Fresh Tracks package (cost on the Itinerary tab, Day 1)."
         },
         {
           "id": "crw4",
-          "location": "Banff",
-          "date": "2027-08-22",
-          "nights": "2",
-          "estNightlyCost": "0",
-          "notes": "3 rooms: 2 doubles + 1 single. Aspen Lodge or similar. Included in the package (cost on Day 3)."
-        },
-        {
-          "id": "crw5",
           "location": "Calgary",
-          "date": "2027-08-24",
+          "date": "2027-08-23",
           "nights": "1",
-          "estNightlyCost": "",
-          "notes": "3 rooms: 2 doubles + 1 single. Suggested: Fairmont Palliser. Not priced yet."
+          "estNightlyCost": "0",
+          "notes": "Sandman Hotel Calgary City Centre. 3 rooms: 2 doubles + 1 single (confirm the split). Included in the Fresh Tracks package (cost on the Itinerary tab, Day 1)."
         }
       ],
       "driveMinHours": "",
@@ -2956,12 +3028,12 @@ const SEED_STATE_FR = {
       "id": "id-f0gemsw5z99a",
       "name": "Rocheuses canadiennes",
       "destination": "Rocheuses canadiennes : de Vancouver à Calgary",
-      "startDate": "2027-08-16",
-      "endDate": "2027-08-31",
+      "startDate": "2027-08-18",
+      "endDate": "2027-08-24",
       "travelers": "5",
       "departureAirport": "YUL",
       "cabinClass": "premium",
-      "notes": "APERÇU DES PRIX ($ CA, groupe de 5, recherche du 31 décembre 2026)\n\nInscrit dans l'itinéraire : forfait de 5 jours de Vancouver à Calgary (Key West Tours), Rocky Mountaineer GoldLeaf, hôtels standards, 3 chambres : 2 doubles + 1 simple.\n- Forfait : 4 x 6 358 $ (double) + 1 x 7 458 $ (simple) = 32 890 $\n- TPS 5 % : 1 645 $\n- Total : 34 535 $, soit 6 907 $ par personne en moyenne\n- Avec TPS : 6 676 $ par personne en chambre double, 7 831 $ pour la personne en chambre simple\n\nAUTRES VERSIONS DU MÊME FORFAIT (avant TPS / TPS / total)\n1 chambre double + 1 chambre triple :\n- SilverLeaf, hôtels standards : 25 340 $ / 1 267 $ / 26 607 $\n- GoldLeaf, hôtels standards : 31 190 $ / 1 560 $ / 32 750 $\n- SilverLeaf, hôtels Fairmont : 35 490 $ / 1 775 $ / 37 265 $\n- GoldLeaf, hôtels Fairmont : 41 340 $ / 2 067 $ / 43 407 $\n2 chambres doubles + 1 chambre simple :\n- SilverLeaf, hôtels standards : 27 040 $ / 1 352 $ / 28 392 $\n- GoldLeaf, hôtels standards : 32 890 $ / 1 645 $ / 34 535 $ (inscrit)\n- SilverLeaf, hôtels Fairmont : 40 790 $ / 2 040 $ / 42 830 $\n- GoldLeaf, hôtels Fairmont : 46 640 $ / 2 332 $ / 48 972 $\n\nPour changer de version, modifier les montants du forfait et de la TPS au jour 3 de l'itinéraire.\n\nPAS ENCORE DANS LE TOTAL (prix non établis) : vols, 2 nuits d'hôtel à Vancouver, 1 nuit d'hôtel à Calgary, repas non compris, pourboires hors du train.\n\nÀ VÉRIFIER AVANT DE RÉSERVER : ce sont les tarifs « à partir de » de l'exploitant pour 2027; août pourrait coûter plus cher. La TPS est calculée ici à 5 %, en supposant que les tarifs affichés sont avant taxes. Demander une soumission écrite avec les taxes, le nom des hôtels et les conditions d'annulation.\n\nDATES : le forfait part de Vancouver les 17, 20, 24 et 27 août dans la période du 16 au 31 août. L'itinéraire utilise le 20 août.",
+      "notes": "SOUMISSION OFFICIELLE : Fresh Tracks Canada, 31 décembre 2026\n« Vancouver and Banff Extended Getaway - Classic/GoldLeaf (3 rooms) », du 18 au 24 août 2027 (7 jours, 6 nuits)\n\nPRIX POUR 5 PERSONNES (soumission en dollars américains; $ CA à 1,4426, Banque du Canada, 30 décembre 2026)\n- Forfait : 5 940 $ US x 5 = 29 700 $ US, environ 42 845 $ CA\n- Taxes : 297 $ US x 5 = 1 485 $ US, environ 2 142 $ CA\n- Total : 31 185 $ US, environ 44 987 $ CA\n- Par personne : 6 237 $ US, environ 8 997 $ CA\nTous les montants dans les champs de coût du planificateur sont en dollars canadiens. Le total canadien variera avec le taux de change jusqu'au paiement.\n\nCOMPRIS\n- Vancouver : 2 nuits, Hyatt Regency Vancouver\n- Transfert de l'hôtel de Vancouver à la gare\n- Rocky Mountaineer, 2 jours, de Vancouver à Banff, GoldLeaf, avec 2 déjeuners et 2 dîners\n- Kamloops : 1 nuit, hôtel attribué par Rocky Mountaineer (deux ou trois étoiles)\n- Autocar de la gare de Banff à l'hôtel\n- Banff : 2 nuits, Banff Caribou Lodge & Spa\n- Visite du lac Moraine et de Lake Louise\n- Visite de Banff en véhicule décapotable de style ancien\n- Autocar de Banff à Calgary\n- Calgary : 1 nuit, Sandman Hotel Calgary City Centre\n\nNON COMPRIS\n- Billets d'avion\n- Transport vers et depuis les aéroports à Vancouver et à Calgary\n- Repas autres que les 4 à bord du train\n- Pourboires au personnel des hôtels, des visites et des transferts\n- Assurance annulation et assurance médicale (demander un prix à Fresh Tracks)\n\nÀ CONFIRMER AVANT DE RÉSERVER\n- Que le prix vaut pour 5 personnes dans 2 chambres doubles + 1 simple. La soumission indique « 3 rooms », sans préciser le nombre de personnes ni la répartition des chambres.\n- Les types de lits dans chaque hôtel. La soumission mentionne une chambre « Standard (2 Queens) », apparemment à Calgary.\n- La possibilité de payer en dollars canadiens.\n- Le dépôt, la date du paiement final et les conditions d'annulation. La soumission ne les indique pas.\n\nCONTACT : Greg Arsenault, conseiller en voyages, greg@freshtrackscanada.com, 1 888 304-2131\n\nESTIMATION PRÉCÉDENTE, POUR COMPARAISON\nKey West Tours, 5 jours et 4 nuits, GoldLeaf, hôtels standards, 2 doubles + 1 simple : 34 535 $ CA avec TPS. C'était un tarif de départ affiché en ligne, pas une soumission. Il ne comprenait pas les hôtels de Vancouver et de Calgary, mais comprenait une nuit à Lake Louise et la promenade des Glaciers, absentes de cette soumission.",
       "days": [
         {
           "id": "crd1",
@@ -2970,10 +3042,33 @@ const SEED_STATE_FR = {
           "activities": [
             {
               "id": "cra1",
+              "time": "Coût",
+              "title": "Forfait Fresh Tracks, 5 personnes, en $ CA",
+              "location": "Soumission : 29 700 $ US",
+              "notes": "5 940 $ US x 5 = 29 700 $ US, converti à 1,4426. Comprend hôtels, train GoldLeaf, visites et autocars pour tout le voyage.",
+              "estCost": "42845"
+            },
+            {
+              "id": "cra2",
+              "time": "Taxes",
+              "title": "Taxes sur le forfait, en $ CA",
+              "location": "Soumission : 1 485 $ US",
+              "notes": "297 $ US x 5. Total avec taxes : 31 185 $ US, environ 44 987 $ CA.",
+              "estCost": "2142"
+            },
+            {
+              "id": "cra3",
               "time": "Journée",
               "title": "Vol Montréal (YUL) → Vancouver (YVR)",
               "location": "Sans escale : Air Canada ou Porter",
-              "notes": "Prix pas encore établi. Réserver un seul billet multidestination avec le retour Calgary → Montréal."
+              "notes": "Non compris, prix pas encore établi. Transport vers l'hôtel à organiser soi-même."
+            },
+            {
+              "id": "cra4",
+              "time": "Nuit",
+              "title": "Nuitée : Hyatt Regency Vancouver",
+              "location": "3 chambres",
+              "notes": "Centre-ville; piscine extérieure chauffée, spa, centre d'entraînement. Compris dans le forfait."
             }
           ]
         },
@@ -2983,11 +3078,18 @@ const SEED_STATE_FR = {
           "label": "Jour 2 - jeu.",
           "activities": [
             {
-              "id": "cra2",
-              "time": "Journée complète",
+              "id": "cra5",
+              "time": "Journée",
               "title": "Journée libre à Vancouver",
-              "location": "Vancouver",
-              "notes": "Marge en cas de retard de vol avant le train."
+              "location": "Gastown, Yaletown, parc Stanley, Grouse Mountain, Capilano",
+              "notes": "Activités non comprises."
+            },
+            {
+              "id": "cra6",
+              "time": "Nuit",
+              "title": "Nuitée : Hyatt Regency Vancouver",
+              "location": "3 chambres",
+              "notes": "Compris dans le forfait."
             }
           ]
         },
@@ -2997,27 +3099,25 @@ const SEED_STATE_FR = {
           "label": "Jour 3 - ven.",
           "activities": [
             {
-              "id": "cra3",
-              "time": "Coût du forfait",
-              "title": "Forfait Rocky Mountaineer GoldLeaf, 5 jours, 5 personnes",
-              "location": "Vancouver → Kamloops → Lake Louise → Banff → Calgary",
-              "notes": "Avant taxes : 3 chambres (2 doubles + 1 simple) : 4 x 6 358 $ + 1 x 7 458 $ = 32 890 $. Comprend le train, 4 nuits d'hôtel, 5 déjeuners, 3 dîners et l'autocar jusqu'à Calgary. Tarif « à partir de »; à confirmer pour août.",
-              "estCost": "32890"
+              "id": "cra7",
+              "time": "Matin",
+              "title": "Transfert de l'hôtel à la gare",
+              "location": "Vancouver",
+              "notes": "Compris dans le forfait."
             },
             {
-              "id": "cra4",
-              "time": "Taxe",
-              "title": "TPS de 5 % sur le forfait",
-              "location": "",
-              "notes": "5 % de 32 890 $ = 1 644,50 $, arrondi. Forfait taxes comprises : 34 535 $, soit 6 907 $ par personne en moyenne.",
-              "estCost": "1645"
+              "id": "cra8",
+              "time": "Journée",
+              "title": "Rocky Mountaineer GoldLeaf : Vancouver → Kamloops",
+              "location": "Vallée du Fraser, Hell's Gate",
+              "notes": "Places attribuées sous le dôme. Déjeuner et dîner à bord. Compris dans le forfait."
             },
             {
-              "id": "cra5",
-              "time": "Journée complète",
-              "title": "Train, jour 1 : Vancouver → Kamloops",
-              "location": "Vallée et canyon du Fraser",
-              "notes": "Déjeuner et dîner à bord. Compris dans le forfait (coût au jour 3)."
+              "id": "cra9",
+              "time": "Nuit",
+              "title": "Nuitée : Kamloops, hôtel attribué par Rocky Mountaineer",
+              "location": "3 chambres",
+              "notes": "Deux ou trois étoiles. Compris dans le forfait."
             }
           ]
         },
@@ -3027,11 +3127,18 @@ const SEED_STATE_FR = {
           "label": "Jour 4 - sam.",
           "activities": [
             {
-              "id": "cra6",
-              "time": "Journée complète",
-              "title": "Train, jour 2 : Kamloops → Lake Louise",
-              "location": "À travers les Rocheuses",
-              "notes": "Déjeuner et dîner à bord. Compris dans le forfait (coût au jour 3)."
+              "id": "cra10",
+              "time": "Journée",
+              "title": "Rocky Mountaineer GoldLeaf : Kamloops → Banff",
+              "location": "Craigellachie, tunnels en spirale",
+              "notes": "Déjeuner et dîner à bord; autocar de la gare à l'hôtel. Compris dans le forfait."
+            },
+            {
+              "id": "cra11",
+              "time": "Nuit",
+              "title": "Nuitée : Banff Caribou Lodge & Spa",
+              "location": "3 chambres",
+              "notes": "À quelques pas du centre de Banff. Compris dans le forfait."
             }
           ]
         },
@@ -3041,11 +3148,18 @@ const SEED_STATE_FR = {
           "label": "Jour 5 - dim.",
           "activities": [
             {
-              "id": "cra7",
-              "time": "Journée complète",
-              "title": "Promenade des Glaciers et champ de glace Columbia → Banff",
-              "location": "De Lake Louise à Banff",
-              "notes": "Compris dans le forfait (coût au jour 3). Ice Explorer et Glacier Skywalk sont indiqués comme compris; à confirmer pour ce départ."
+              "id": "cra12",
+              "time": "Journée",
+              "title": "Visite du lac Moraine et de Lake Louise",
+              "location": "Au départ de Banff",
+              "notes": "Compris dans le forfait."
+            },
+            {
+              "id": "cra13",
+              "time": "Nuit",
+              "title": "Nuitée : Banff Caribou Lodge & Spa",
+              "location": "3 chambres",
+              "notes": "Compris dans le forfait."
             }
           ]
         },
@@ -3055,11 +3169,25 @@ const SEED_STATE_FR = {
           "label": "Jour 6 - lun.",
           "activities": [
             {
-              "id": "cra8",
-              "time": "Journée complète",
-              "title": "Visite du parc national Banff",
-              "location": "Canyon Johnston, Lake Louise, lac Moraine, chutes Bow",
-              "notes": "Compris dans le forfait (coût au jour 3). Confirmer si la télécabine de Banff est comprise; l'exploitant l'indique à la fois comme comprise et facultative."
+              "id": "cra14",
+              "time": "Matin",
+              "title": "Visite de Banff en véhicule décapotable",
+              "location": "Surprise Corner, belvédère Vermilion, mont Tunnel, mont Norquay",
+              "notes": "Compris dans le forfait."
+            },
+            {
+              "id": "cra15",
+              "time": "Après-midi",
+              "title": "Autocar Banff → Calgary",
+              "location": "",
+              "notes": "Compris dans le forfait."
+            },
+            {
+              "id": "cra16",
+              "time": "Nuit",
+              "title": "Nuitée : Sandman Hotel Calgary City Centre",
+              "location": "3 chambres",
+              "notes": "Près du train léger; restaurant, centre d'entraînement, Wi-Fi. Compris dans le forfait."
             }
           ]
         },
@@ -3069,25 +3197,11 @@ const SEED_STATE_FR = {
           "label": "Jour 7 - mar.",
           "activities": [
             {
-              "id": "cra9",
-              "time": "Matin",
-              "title": "Autocar Banff → Calgary",
-              "location": "Environ 2 h 30, puis temps libre au centre-ville",
-              "notes": "Compris dans le forfait (coût au jour 3)."
-            }
-          ]
-        },
-        {
-          "id": "crd8",
-          "date": "2027-08-25",
-          "label": "Jour 8 - mer.",
-          "activities": [
-            {
-              "id": "cra10",
+              "id": "cra17",
               "time": "Journée",
               "title": "Vol Calgary (YYC) → Montréal (YUL)",
               "location": "Sans escale : Air Canada, Porter ou WestJet",
-              "notes": "Prix pas encore établi."
+              "notes": "Non compris, prix pas encore établi. Transport vers l'aéroport à organiser soi-même."
             }
           ]
         }
@@ -3095,6 +3209,18 @@ const SEED_STATE_FR = {
       "bookings": [
         {
           "id": "crb1",
+          "type": "train",
+          "title": "Forfait : Vancouver and Banff Extended Getaway, GoldLeaf",
+          "confirmation": "",
+          "date": "2027-08-18",
+          "time": "",
+          "provider": "Fresh Tracks Canada",
+          "link": "",
+          "notes": "Soumission du 31 décembre 2026, non réservée. 29 700 $ US + 1 485 $ US de taxes = 31 185 $ US, environ 44 987 $ CA. Coût inscrit dans l'onglet Itinéraire, jour 1. Greg Arsenault, greg@freshtrackscanada.com, 1 888 304-2131.",
+          "estCost": "0"
+        },
+        {
+          "id": "crb2",
           "type": "flight",
           "title": "Vol YUL → YVR (5 voyageurs)",
           "confirmation": "",
@@ -3102,29 +3228,30 @@ const SEED_STATE_FR = {
           "time": "",
           "provider": "Air Canada / Porter",
           "link": "",
-          "notes": "Prix pas encore établi. Acheter seulement une fois le train confirmé."
+          "notes": "Prix pas encore établi. Acheter seulement une fois le forfait confirmé."
         },
         {
-          "id": "crb4",
+          "id": "crb3",
           "type": "hotel",
           "title": "Hôtel à Vancouver, 2 nuits, 3 chambres",
           "confirmation": "",
           "date": "2027-08-18",
           "time": "",
-          "provider": "Suggestion : Fairmont Waterfront",
+          "provider": "Hyatt Regency Vancouver",
           "link": "",
-          "notes": "3 chambres : 2 doubles + 1 simple. Prix pas encore établi. Inscrire le total par nuit des 3 chambres dans l'onglet Étapes seulement, pour le compter une seule fois."
+          "notes": "3 chambres : 2 doubles + 1 simple (répartition à confirmer). Compris dans le forfait Fresh Tracks (coût dans l'onglet Itinéraire, jour 1).",
+          "estCost": "0"
         },
         {
-          "id": "crb2",
+          "id": "crb4",
           "type": "train",
-          "title": "Forfait Rocky Mountaineer, Vancouver → Calgary",
+          "title": "Rocky Mountaineer GoldLeaf, Vancouver → Banff, 2 jours",
           "confirmation": "",
           "date": "2027-08-20",
           "time": "",
-          "provider": "Key West Travel & Tours",
-          "link": "https://keywesttravelandtours.com/rockies-southern-rail-excursion-eastbound/",
-          "notes": "3 chambres : 2 doubles + 1 simple. 32 890 $ + 1 645 $ de TPS = 34 535 $. Coût inscrit dans l'onglet Itinéraire, jour 3.",
+          "provider": "Rocky Mountaineer",
+          "link": "",
+          "notes": "Compris dans le forfait Fresh Tracks (coût dans l'onglet Itinéraire, jour 1).",
           "estCost": "0"
         },
         {
@@ -3136,54 +3263,79 @@ const SEED_STATE_FR = {
           "time": "",
           "provider": "Attribué par Rocky Mountaineer",
           "link": "",
-          "notes": "3 chambres : 2 doubles + 1 simple. Compris dans le forfait (coût dans l'onglet Itinéraire, jour 3).",
+          "notes": "3 chambres : 2 doubles + 1 simple (répartition à confirmer). Compris dans le forfait Fresh Tracks (coût dans l'onglet Itinéraire, jour 1).",
           "estCost": "0"
         },
         {
           "id": "crb6",
           "type": "hotel",
-          "title": "Hôtel à Lake Louise, 1 nuit, 3 chambres",
+          "title": "Hôtel à Banff, 2 nuits, 3 chambres",
           "confirmation": "",
           "date": "2027-08-21",
           "time": "",
-          "provider": "Lake Louise Inn",
+          "provider": "Banff Caribou Lodge & Spa",
           "link": "",
-          "notes": "3 chambres : 2 doubles + 1 simple. Compris dans le forfait (coût dans l'onglet Itinéraire, jour 3).",
+          "notes": "3 chambres : 2 doubles + 1 simple (répartition à confirmer). Compris dans le forfait Fresh Tracks (coût dans l'onglet Itinéraire, jour 1).",
           "estCost": "0"
         },
         {
           "id": "crb7",
-          "type": "hotel",
-          "title": "Hôtel à Banff, 2 nuits, 3 chambres",
+          "type": "activity",
+          "title": "Visite du lac Moraine et de Lake Louise",
           "confirmation": "",
           "date": "2027-08-22",
           "time": "",
-          "provider": "Aspen Lodge ou semblable",
+          "provider": "Fresh Tracks Canada",
           "link": "",
-          "notes": "3 chambres : 2 doubles + 1 simple. Compris dans le forfait (coût dans l'onglet Itinéraire, jour 3).",
+          "notes": "Compris dans le forfait Fresh Tracks (coût dans l'onglet Itinéraire, jour 1).",
           "estCost": "0"
         },
         {
           "id": "crb8",
+          "type": "activity",
+          "title": "Visite de Banff en véhicule décapotable",
+          "confirmation": "",
+          "date": "2027-08-23",
+          "time": "",
+          "provider": "Fresh Tracks Canada",
+          "link": "",
+          "notes": "Compris dans le forfait Fresh Tracks (coût dans l'onglet Itinéraire, jour 1).",
+          "estCost": "0"
+        },
+        {
+          "id": "crb9",
+          "type": "other",
+          "title": "Autocar Banff → Calgary",
+          "confirmation": "",
+          "date": "2027-08-23",
+          "time": "",
+          "provider": "Fresh Tracks Canada",
+          "link": "",
+          "notes": "Compris dans le forfait Fresh Tracks (coût dans l'onglet Itinéraire, jour 1).",
+          "estCost": "0"
+        },
+        {
+          "id": "crb10",
           "type": "hotel",
           "title": "Hôtel à Calgary, 1 nuit, 3 chambres",
           "confirmation": "",
-          "date": "2027-08-24",
+          "date": "2027-08-23",
           "time": "",
-          "provider": "Suggestion : Fairmont Palliser",
+          "provider": "Sandman Hotel Calgary City Centre",
           "link": "",
-          "notes": "3 chambres : 2 doubles + 1 simple. Prix pas encore établi. Inscrire le total par nuit des 3 chambres dans l'onglet Étapes seulement, pour le compter une seule fois."
+          "notes": "3 chambres : 2 doubles + 1 simple (répartition à confirmer). Compris dans le forfait Fresh Tracks (coût dans l'onglet Itinéraire, jour 1).",
+          "estCost": "0"
         },
         {
-          "id": "crb3",
+          "id": "crb11",
           "type": "flight",
           "title": "Vol YYC → YUL (5 voyageurs)",
           "confirmation": "",
-          "date": "2027-08-25",
+          "date": "2027-08-24",
           "time": "",
           "provider": "Air Canada / Porter / WestJet",
           "link": "",
-          "notes": "Prix pas encore établi."
+          "notes": "Prix pas encore établi. Acheter seulement une fois le forfait confirmé."
         }
       ],
       "transportModes": [
@@ -3205,8 +3357,8 @@ const SEED_STATE_FR = {
           "location": "Vancouver",
           "date": "2027-08-18",
           "nights": "2",
-          "estNightlyCost": "",
-          "notes": "3 chambres : 2 doubles + 1 simple. Suggestion : Fairmont Waterfront. Prix pas encore établi."
+          "estNightlyCost": "0",
+          "notes": "Hyatt Regency Vancouver. 3 chambres : 2 doubles + 1 simple (répartition à confirmer). Compris dans le forfait Fresh Tracks (coût dans l'onglet Itinéraire, jour 1)."
         },
         {
           "id": "crw2",
@@ -3214,31 +3366,23 @@ const SEED_STATE_FR = {
           "date": "2027-08-20",
           "nights": "1",
           "estNightlyCost": "0",
-          "notes": "3 chambres : 2 doubles + 1 simple. Hôtel attribué par Rocky Mountaineer. Compris dans le forfait (coût au jour 3)."
+          "notes": "Hôtel attribué par Rocky Mountaineer. 3 chambres : 2 doubles + 1 simple (répartition à confirmer). Compris dans le forfait Fresh Tracks (coût dans l'onglet Itinéraire, jour 1)."
         },
         {
           "id": "crw3",
-          "location": "Lake Louise",
+          "location": "Banff",
           "date": "2027-08-21",
-          "nights": "1",
+          "nights": "2",
           "estNightlyCost": "0",
-          "notes": "3 chambres : 2 doubles + 1 simple. Lake Louise Inn; surclassement payant possible au Fairmont Chateau Lake Louise. Compris dans le forfait (coût au jour 3)."
+          "notes": "Banff Caribou Lodge & Spa. 3 chambres : 2 doubles + 1 simple (répartition à confirmer). Compris dans le forfait Fresh Tracks (coût dans l'onglet Itinéraire, jour 1)."
         },
         {
           "id": "crw4",
-          "location": "Banff",
-          "date": "2027-08-22",
-          "nights": "2",
-          "estNightlyCost": "0",
-          "notes": "3 chambres : 2 doubles + 1 simple. Aspen Lodge ou semblable. Compris dans le forfait (coût au jour 3)."
-        },
-        {
-          "id": "crw5",
           "location": "Calgary",
-          "date": "2027-08-24",
+          "date": "2027-08-23",
           "nights": "1",
-          "estNightlyCost": "",
-          "notes": "3 chambres : 2 doubles + 1 simple. Suggestion : Fairmont Palliser. Prix pas encore établi."
+          "estNightlyCost": "0",
+          "notes": "Sandman Hotel Calgary City Centre. 3 chambres : 2 doubles + 1 simple (répartition à confirmer). Compris dans le forfait Fresh Tracks (coût dans l'onglet Itinéraire, jour 1)."
         }
       ],
       "driveMinHours": "",
