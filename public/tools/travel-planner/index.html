@@ -1221,6 +1221,240 @@ const SEED_STATE_EN = {
   homeBase: { city: 'Granby, QC, Canada', airport: 'YUL' },
   trips: [
     {
+      "id": "id-f0gemsw5z99a",
+      "name": "Canadian Rockies",
+      "destination": "Canadian Rockies: Vancouver to Calgary",
+      "startDate": "2027-08-16",
+      "endDate": "2027-08-31",
+      "travelers": "5",
+      "departureAirport": "YUL",
+      "cabinClass": "premium",
+      "notes": "PRICES AT A GLANCE (CAD, party of 5, researched Dec 31, 2026)\n\nEntered in the Itinerary: 5-day Vancouver to Calgary package (Key West Tours), Rocky Mountaineer GoldLeaf, standard hotels, 1 double + 1 triple room.\n- Package: 2 x $6,358 + 3 x $6,158 = $31,190\n- GST 5%: $1,560\n- Total: $32,750, or $6,550 per person\n\nOTHER VERSIONS OF THE SAME PACKAGE (before GST / GST / total)\n1 double + 1 triple room:\n- SilverLeaf, standard hotels: $25,340 / $1,267 / $26,607\n- GoldLeaf, standard hotels: $31,190 / $1,560 / $32,750 (entered)\n- SilverLeaf, Fairmont hotels: $35,490 / $1,775 / $37,265\n- GoldLeaf, Fairmont hotels: $41,340 / $2,067 / $43,407\n2 doubles + 1 single room:\n- SilverLeaf, standard hotels: $27,040 / $1,352 / $28,392\n- GoldLeaf, standard hotels: $32,890 / $1,645 / $34,535\n- SilverLeaf, Fairmont hotels: $40,790 / $2,040 / $42,830\n- GoldLeaf, Fairmont hotels: $46,640 / $2,332 / $48,972\n\nTo switch versions, change the package and GST amounts on Day 3 of the Itinerary.\n\nNOT IN THE TOTAL YET (not priced): flights, 2 hotel nights in Vancouver, 1 hotel night in Calgary, meals not included, gratuities off the train.\n\nCHECK BEFORE BOOKING: these are the operator's \"starting\" rates for 2027, so August may cost more. GST is calculated here at 5%, assuming the listed rates are before tax. Ask for a written quote with taxes, named hotels and cancellation terms.\n\nDATES: the package leaves Vancouver Aug 17, 20, 24 and 27 within the Aug 16-31 window. The itinerary uses Aug 20.",
+      "days": [
+        {
+          "id": "crd1",
+          "date": "2027-08-18",
+          "label": "Day 1 - Wed",
+          "activities": [
+            {
+              "id": "cra1",
+              "time": "Day",
+              "title": "Fly Montreal (YUL) → Vancouver (YVR)",
+              "location": "Nonstop: Air Canada or Porter",
+              "notes": "Not priced yet. Book as one multi-city ticket with the Calgary → Montreal return."
+            }
+          ]
+        },
+        {
+          "id": "crd2",
+          "date": "2027-08-19",
+          "label": "Day 2 - Thu",
+          "activities": [
+            {
+              "id": "cra2",
+              "time": "Full day",
+              "title": "Free day in Vancouver",
+              "location": "Vancouver",
+              "notes": "Buffer against flight delays before the train."
+            }
+          ]
+        },
+        {
+          "id": "crd3",
+          "date": "2027-08-20",
+          "label": "Day 3 - Fri",
+          "activities": [
+            {
+              "id": "cra3",
+              "time": "Package cost",
+              "title": "Rocky Mountaineer GoldLeaf package, 5 days, 5 people",
+              "location": "Vancouver → Kamloops → Lake Louise → Banff → Calgary",
+              "notes": "Before tax: 2 x $6,358 (double) + 3 x $6,158 (triple) = $31,190. Covers the train, 4 hotel nights, 5 breakfasts, 3 lunches and the coach to Calgary. \"Starting\" rate; confirm for August.",
+              "estCost": "31190"
+            },
+            {
+              "id": "cra4",
+              "time": "Tax",
+              "title": "GST 5% on the package",
+              "location": "",
+              "notes": "5% of $31,190 = $1,559.50, rounded. Package with tax: $32,750, or $6,550 per person.",
+              "estCost": "1560"
+            },
+            {
+              "id": "cra5",
+              "time": "Full day",
+              "title": "Train day 1: Vancouver → Kamloops",
+              "location": "Fraser Valley and Fraser Canyon",
+              "notes": "Breakfast and lunch on board. Included in the package (cost on Day 3)."
+            }
+          ]
+        },
+        {
+          "id": "crd4",
+          "date": "2027-08-21",
+          "label": "Day 4 - Sat",
+          "activities": [
+            {
+              "id": "cra6",
+              "time": "Full day",
+              "title": "Train day 2: Kamloops → Lake Louise",
+              "location": "Through the Rockies",
+              "notes": "Breakfast and lunch on board. Included in the package (cost on Day 3)."
+            }
+          ]
+        },
+        {
+          "id": "crd5",
+          "date": "2027-08-22",
+          "label": "Day 5 - Sun",
+          "activities": [
+            {
+              "id": "cra7",
+              "time": "Full day",
+              "title": "Icefields Parkway and Columbia Icefield → Banff",
+              "location": "Lake Louise to Banff",
+              "notes": "Included in the package (cost on Day 3). Ice Explorer and Glacier Skywalk are listed as included; confirm for this departure."
+            }
+          ]
+        },
+        {
+          "id": "crd6",
+          "date": "2027-08-23",
+          "label": "Day 6 - Mon",
+          "activities": [
+            {
+              "id": "cra8",
+              "time": "Full day",
+              "title": "Banff National Park sights",
+              "location": "Johnston Canyon, Lake Louise, Moraine Lake, Bow Falls",
+              "notes": "Included in the package (cost on Day 3). Confirm whether the Banff Gondola is included; the operator lists it both as included and as optional."
+            }
+          ]
+        },
+        {
+          "id": "crd7",
+          "date": "2027-08-24",
+          "label": "Day 7 - Tue",
+          "activities": [
+            {
+              "id": "cra9",
+              "time": "Morning",
+              "title": "Coach Banff → Calgary",
+              "location": "About 2.5 hours, then free time downtown",
+              "notes": "Included in the package (cost on Day 3)."
+            }
+          ]
+        },
+        {
+          "id": "crd8",
+          "date": "2027-08-25",
+          "label": "Day 8 - Wed",
+          "activities": [
+            {
+              "id": "cra10",
+              "time": "Day",
+              "title": "Fly Calgary (YYC) → Montreal (YUL)",
+              "location": "Nonstop: Air Canada, Porter or WestJet",
+              "notes": "Not priced yet."
+            }
+          ]
+        }
+      ],
+      "bookings": [
+        {
+          "id": "crb1",
+          "type": "flight",
+          "title": "Flight YUL → YVR (5 travelers)",
+          "confirmation": "",
+          "date": "2027-08-18",
+          "time": "",
+          "provider": "Air Canada / Porter",
+          "link": "",
+          "notes": "Not priced yet. Buy only once the train is confirmed."
+        },
+        {
+          "id": "crb2",
+          "type": "train",
+          "title": "Rocky Mountaineer package, Vancouver → Calgary",
+          "confirmation": "",
+          "date": "2027-08-20",
+          "time": "",
+          "provider": "Key West Travel & Tours",
+          "link": "https://keywesttravelandtours.com/rockies-southern-rail-excursion-eastbound/",
+          "notes": "$31,190 + $1,560 GST = $32,750. Cost captured on the Itinerary tab, Day 3.",
+          "estCost": "0"
+        },
+        {
+          "id": "crb3",
+          "type": "flight",
+          "title": "Flight YYC → YUL (5 travelers)",
+          "confirmation": "",
+          "date": "2027-08-25",
+          "time": "",
+          "provider": "Air Canada / Porter / WestJet",
+          "link": "",
+          "notes": "Not priced yet."
+        }
+      ],
+      "transportModes": [
+        "train",
+        "air"
+      ],
+      "routeType": "loop",
+      "petFriendly": false,
+      "flexibleDates": false,
+      "lengthMin": "",
+      "lengthMax": "",
+      "accommodationPrefs": [
+        "hotel"
+      ],
+      "accessibilityNeeds": [],
+      "waypoints": [
+        {
+          "id": "crw1",
+          "location": "Vancouver",
+          "date": "2027-08-18",
+          "nights": "2",
+          "estNightlyCost": "",
+          "notes": "Suggested: Fairmont Waterfront. Not priced yet."
+        },
+        {
+          "id": "crw2",
+          "location": "Kamloops",
+          "date": "2027-08-20",
+          "nights": "1",
+          "estNightlyCost": "0",
+          "notes": "Hotel assigned by Rocky Mountaineer. Included in the package (cost on Day 3)."
+        },
+        {
+          "id": "crw3",
+          "location": "Lake Louise",
+          "date": "2027-08-21",
+          "nights": "1",
+          "estNightlyCost": "0",
+          "notes": "Lake Louise Inn; paid upgrade to Fairmont Chateau Lake Louise available. Included in the package (cost on Day 3)."
+        },
+        {
+          "id": "crw4",
+          "location": "Banff",
+          "date": "2027-08-22",
+          "nights": "2",
+          "estNightlyCost": "0",
+          "notes": "Aspen Lodge or similar. Included in the package (cost on Day 3)."
+        },
+        {
+          "id": "crw5",
+          "location": "Calgary",
+          "date": "2027-08-24",
+          "nights": "1",
+          "estNightlyCost": "",
+          "notes": "Suggested: Fairmont Palliser. Not priced yet."
+        }
+      ],
+      "driveMinHours": "",
+      "driveMaxHours": ""
+    },
+    {
       id: 'id-93ipx5vj0w8u',
       name: 'Atlantic Canada Loop: Newfoundland, New Brunswick & PEI',
       destination: 'Newfoundland, New Brunswick & PEI, Canada',
@@ -2660,6 +2894,240 @@ const SEED_STATE_EN = {
 const SEED_STATE_FR = {
   homeBase: { city: 'Granby, QC, Canada', airport: 'YUL' },
   trips: [
+    {
+      "id": "id-f0gemsw5z99a",
+      "name": "Rocheuses canadiennes",
+      "destination": "Rocheuses canadiennes : de Vancouver à Calgary",
+      "startDate": "2027-08-16",
+      "endDate": "2027-08-31",
+      "travelers": "5",
+      "departureAirport": "YUL",
+      "cabinClass": "premium",
+      "notes": "APERÇU DES PRIX ($ CA, groupe de 5, recherche du 31 décembre 2026)\n\nInscrit dans l'itinéraire : forfait de 5 jours de Vancouver à Calgary (Key West Tours), Rocky Mountaineer GoldLeaf, hôtels standards, 1 chambre double + 1 chambre triple.\n- Forfait : 2 x 6 358 $ + 3 x 6 158 $ = 31 190 $\n- TPS 5 % : 1 560 $\n- Total : 32 750 $, soit 6 550 $ par personne\n\nAUTRES VERSIONS DU MÊME FORFAIT (avant TPS / TPS / total)\n1 chambre double + 1 chambre triple :\n- SilverLeaf, hôtels standards : 25 340 $ / 1 267 $ / 26 607 $\n- GoldLeaf, hôtels standards : 31 190 $ / 1 560 $ / 32 750 $ (inscrit)\n- SilverLeaf, hôtels Fairmont : 35 490 $ / 1 775 $ / 37 265 $\n- GoldLeaf, hôtels Fairmont : 41 340 $ / 2 067 $ / 43 407 $\n2 chambres doubles + 1 chambre simple :\n- SilverLeaf, hôtels standards : 27 040 $ / 1 352 $ / 28 392 $\n- GoldLeaf, hôtels standards : 32 890 $ / 1 645 $ / 34 535 $\n- SilverLeaf, hôtels Fairmont : 40 790 $ / 2 040 $ / 42 830 $\n- GoldLeaf, hôtels Fairmont : 46 640 $ / 2 332 $ / 48 972 $\n\nPour changer de version, modifier les montants du forfait et de la TPS au jour 3 de l'itinéraire.\n\nPAS ENCORE DANS LE TOTAL (prix non établis) : vols, 2 nuits d'hôtel à Vancouver, 1 nuit d'hôtel à Calgary, repas non compris, pourboires hors du train.\n\nÀ VÉRIFIER AVANT DE RÉSERVER : ce sont les tarifs « à partir de » de l'exploitant pour 2027; août pourrait coûter plus cher. La TPS est calculée ici à 5 %, en supposant que les tarifs affichés sont avant taxes. Demander une soumission écrite avec les taxes, le nom des hôtels et les conditions d'annulation.\n\nDATES : le forfait part de Vancouver les 17, 20, 24 et 27 août dans la période du 16 au 31 août. L'itinéraire utilise le 20 août.",
+      "days": [
+        {
+          "id": "crd1",
+          "date": "2027-08-18",
+          "label": "Jour 1 - mer.",
+          "activities": [
+            {
+              "id": "cra1",
+              "time": "Journée",
+              "title": "Vol Montréal (YUL) → Vancouver (YVR)",
+              "location": "Sans escale : Air Canada ou Porter",
+              "notes": "Prix pas encore établi. Réserver un seul billet multidestination avec le retour Calgary → Montréal."
+            }
+          ]
+        },
+        {
+          "id": "crd2",
+          "date": "2027-08-19",
+          "label": "Jour 2 - jeu.",
+          "activities": [
+            {
+              "id": "cra2",
+              "time": "Journée complète",
+              "title": "Journée libre à Vancouver",
+              "location": "Vancouver",
+              "notes": "Marge en cas de retard de vol avant le train."
+            }
+          ]
+        },
+        {
+          "id": "crd3",
+          "date": "2027-08-20",
+          "label": "Jour 3 - ven.",
+          "activities": [
+            {
+              "id": "cra3",
+              "time": "Coût du forfait",
+              "title": "Forfait Rocky Mountaineer GoldLeaf, 5 jours, 5 personnes",
+              "location": "Vancouver → Kamloops → Lake Louise → Banff → Calgary",
+              "notes": "Avant taxes : 2 x 6 358 $ (double) + 3 x 6 158 $ (triple) = 31 190 $. Comprend le train, 4 nuits d'hôtel, 5 déjeuners, 3 dîners et l'autocar jusqu'à Calgary. Tarif « à partir de »; à confirmer pour août.",
+              "estCost": "31190"
+            },
+            {
+              "id": "cra4",
+              "time": "Taxe",
+              "title": "TPS de 5 % sur le forfait",
+              "location": "",
+              "notes": "5 % de 31 190 $ = 1 559,50 $, arrondi. Forfait taxes comprises : 32 750 $, soit 6 550 $ par personne.",
+              "estCost": "1560"
+            },
+            {
+              "id": "cra5",
+              "time": "Journée complète",
+              "title": "Train, jour 1 : Vancouver → Kamloops",
+              "location": "Vallée et canyon du Fraser",
+              "notes": "Déjeuner et dîner à bord. Compris dans le forfait (coût au jour 3)."
+            }
+          ]
+        },
+        {
+          "id": "crd4",
+          "date": "2027-08-21",
+          "label": "Jour 4 - sam.",
+          "activities": [
+            {
+              "id": "cra6",
+              "time": "Journée complète",
+              "title": "Train, jour 2 : Kamloops → Lake Louise",
+              "location": "À travers les Rocheuses",
+              "notes": "Déjeuner et dîner à bord. Compris dans le forfait (coût au jour 3)."
+            }
+          ]
+        },
+        {
+          "id": "crd5",
+          "date": "2027-08-22",
+          "label": "Jour 5 - dim.",
+          "activities": [
+            {
+              "id": "cra7",
+              "time": "Journée complète",
+              "title": "Promenade des Glaciers et champ de glace Columbia → Banff",
+              "location": "De Lake Louise à Banff",
+              "notes": "Compris dans le forfait (coût au jour 3). Ice Explorer et Glacier Skywalk sont indiqués comme compris; à confirmer pour ce départ."
+            }
+          ]
+        },
+        {
+          "id": "crd6",
+          "date": "2027-08-23",
+          "label": "Jour 6 - lun.",
+          "activities": [
+            {
+              "id": "cra8",
+              "time": "Journée complète",
+              "title": "Visite du parc national Banff",
+              "location": "Canyon Johnston, Lake Louise, lac Moraine, chutes Bow",
+              "notes": "Compris dans le forfait (coût au jour 3). Confirmer si la télécabine de Banff est comprise; l'exploitant l'indique à la fois comme comprise et facultative."
+            }
+          ]
+        },
+        {
+          "id": "crd7",
+          "date": "2027-08-24",
+          "label": "Jour 7 - mar.",
+          "activities": [
+            {
+              "id": "cra9",
+              "time": "Matin",
+              "title": "Autocar Banff → Calgary",
+              "location": "Environ 2 h 30, puis temps libre au centre-ville",
+              "notes": "Compris dans le forfait (coût au jour 3)."
+            }
+          ]
+        },
+        {
+          "id": "crd8",
+          "date": "2027-08-25",
+          "label": "Jour 8 - mer.",
+          "activities": [
+            {
+              "id": "cra10",
+              "time": "Journée",
+              "title": "Vol Calgary (YYC) → Montréal (YUL)",
+              "location": "Sans escale : Air Canada, Porter ou WestJet",
+              "notes": "Prix pas encore établi."
+            }
+          ]
+        }
+      ],
+      "bookings": [
+        {
+          "id": "crb1",
+          "type": "flight",
+          "title": "Vol YUL → YVR (5 voyageurs)",
+          "confirmation": "",
+          "date": "2027-08-18",
+          "time": "",
+          "provider": "Air Canada / Porter",
+          "link": "",
+          "notes": "Prix pas encore établi. Acheter seulement une fois le train confirmé."
+        },
+        {
+          "id": "crb2",
+          "type": "train",
+          "title": "Forfait Rocky Mountaineer, Vancouver → Calgary",
+          "confirmation": "",
+          "date": "2027-08-20",
+          "time": "",
+          "provider": "Key West Travel & Tours",
+          "link": "https://keywesttravelandtours.com/rockies-southern-rail-excursion-eastbound/",
+          "notes": "31 190 $ + 1 560 $ de TPS = 32 750 $. Coût inscrit dans l'onglet Itinéraire, jour 3.",
+          "estCost": "0"
+        },
+        {
+          "id": "crb3",
+          "type": "flight",
+          "title": "Vol YYC → YUL (5 voyageurs)",
+          "confirmation": "",
+          "date": "2027-08-25",
+          "time": "",
+          "provider": "Air Canada / Porter / WestJet",
+          "link": "",
+          "notes": "Prix pas encore établi."
+        }
+      ],
+      "transportModes": [
+        "train",
+        "air"
+      ],
+      "routeType": "loop",
+      "petFriendly": false,
+      "flexibleDates": false,
+      "lengthMin": "",
+      "lengthMax": "",
+      "accommodationPrefs": [
+        "hotel"
+      ],
+      "accessibilityNeeds": [],
+      "waypoints": [
+        {
+          "id": "crw1",
+          "location": "Vancouver",
+          "date": "2027-08-18",
+          "nights": "2",
+          "estNightlyCost": "",
+          "notes": "Suggestion : Fairmont Waterfront. Prix pas encore établi."
+        },
+        {
+          "id": "crw2",
+          "location": "Kamloops",
+          "date": "2027-08-20",
+          "nights": "1",
+          "estNightlyCost": "0",
+          "notes": "Hôtel attribué par Rocky Mountaineer. Compris dans le forfait (coût au jour 3)."
+        },
+        {
+          "id": "crw3",
+          "location": "Lake Louise",
+          "date": "2027-08-21",
+          "nights": "1",
+          "estNightlyCost": "0",
+          "notes": "Lake Louise Inn; surclassement payant possible au Fairmont Chateau Lake Louise. Compris dans le forfait (coût au jour 3)."
+        },
+        {
+          "id": "crw4",
+          "location": "Banff",
+          "date": "2027-08-22",
+          "nights": "2",
+          "estNightlyCost": "0",
+          "notes": "Aspen Lodge ou semblable. Compris dans le forfait (coût au jour 3)."
+        },
+        {
+          "id": "crw5",
+          "location": "Calgary",
+          "date": "2027-08-24",
+          "nights": "1",
+          "estNightlyCost": "",
+          "notes": "Suggestion : Fairmont Palliser. Prix pas encore établi."
+        }
+      ],
+      "driveMinHours": "",
+      "driveMaxHours": ""
+    },
     {
       "id": "id-93ipx5vj0w8u",
       "name": "Boucle des Maritimes : Terre-Neuve, Nouveau-Brunswick et Î.-P.-É.",
