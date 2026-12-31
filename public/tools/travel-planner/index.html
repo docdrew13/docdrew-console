@@ -1229,7 +1229,7 @@ const SEED_STATE_EN = {
       "travelers": "5",
       "departureAirport": "YUL",
       "cabinClass": "premium",
-      "notes": "PRICES AT A GLANCE (CAD, party of 5, researched Dec 31, 2026)\n\nEntered in the Itinerary: 5-day Vancouver to Calgary package (Key West Tours), Rocky Mountaineer GoldLeaf, standard hotels, 1 double + 1 triple room.\n- Package: 2 x $6,358 + 3 x $6,158 = $31,190\n- GST 5%: $1,560\n- Total: $32,750, or $6,550 per person\n\nOTHER VERSIONS OF THE SAME PACKAGE (before GST / GST / total)\n1 double + 1 triple room:\n- SilverLeaf, standard hotels: $25,340 / $1,267 / $26,607\n- GoldLeaf, standard hotels: $31,190 / $1,560 / $32,750 (entered)\n- SilverLeaf, Fairmont hotels: $35,490 / $1,775 / $37,265\n- GoldLeaf, Fairmont hotels: $41,340 / $2,067 / $43,407\n2 doubles + 1 single room:\n- SilverLeaf, standard hotels: $27,040 / $1,352 / $28,392\n- GoldLeaf, standard hotels: $32,890 / $1,645 / $34,535\n- SilverLeaf, Fairmont hotels: $40,790 / $2,040 / $42,830\n- GoldLeaf, Fairmont hotels: $46,640 / $2,332 / $48,972\n\nTo switch versions, change the package and GST amounts on Day 3 of the Itinerary.\n\nNOT IN THE TOTAL YET (not priced): flights, 2 hotel nights in Vancouver, 1 hotel night in Calgary, meals not included, gratuities off the train.\n\nCHECK BEFORE BOOKING: these are the operator's \"starting\" rates for 2027, so August may cost more. GST is calculated here at 5%, assuming the listed rates are before tax. Ask for a written quote with taxes, named hotels and cancellation terms.\n\nDATES: the package leaves Vancouver Aug 17, 20, 24 and 27 within the Aug 16-31 window. The itinerary uses Aug 20.",
+      "notes": "PRICES AT A GLANCE (CAD, party of 5, researched Dec 31, 2026)\n\nEntered in the Itinerary: 5-day Vancouver to Calgary package (Key West Tours), Rocky Mountaineer GoldLeaf, standard hotels, 3 rooms: 2 doubles + 1 single.\n- Package: 4 x $6,358 (double) + 1 x $7,458 (single) = $32,890\n- GST 5%: $1,645\n- Total: $34,535, or $6,907 per person on average\n- With GST: $6,676 per person sharing a double, $7,831 for the person in the single\n\nOTHER VERSIONS OF THE SAME PACKAGE (before GST / GST / total)\n1 double + 1 triple room:\n- SilverLeaf, standard hotels: $25,340 / $1,267 / $26,607\n- GoldLeaf, standard hotels: $31,190 / $1,560 / $32,750\n- SilverLeaf, Fairmont hotels: $35,490 / $1,775 / $37,265\n- GoldLeaf, Fairmont hotels: $41,340 / $2,067 / $43,407\n2 doubles + 1 single room:\n- SilverLeaf, standard hotels: $27,040 / $1,352 / $28,392\n- GoldLeaf, standard hotels: $32,890 / $1,645 / $34,535 (entered)\n- SilverLeaf, Fairmont hotels: $40,790 / $2,040 / $42,830\n- GoldLeaf, Fairmont hotels: $46,640 / $2,332 / $48,972\n\nTo switch versions, change the package and GST amounts on Day 3 of the Itinerary.\n\nNOT IN THE TOTAL YET (not priced): flights, 2 hotel nights in Vancouver, 1 hotel night in Calgary, meals not included, gratuities off the train.\n\nCHECK BEFORE BOOKING: these are the operator's \"starting\" rates for 2027, so August may cost more. GST is calculated here at 5%, assuming the listed rates are before tax. Ask for a written quote with taxes, named hotels and cancellation terms.\n\nDATES: the package leaves Vancouver Aug 17, 20, 24 and 27 within the Aug 16-31 window. The itinerary uses Aug 20.",
       "days": [
         {
           "id": "crd1",
@@ -1269,16 +1269,16 @@ const SEED_STATE_EN = {
               "time": "Package cost",
               "title": "Rocky Mountaineer GoldLeaf package, 5 days, 5 people",
               "location": "Vancouver → Kamloops → Lake Louise → Banff → Calgary",
-              "notes": "Before tax: 2 x $6,358 (double) + 3 x $6,158 (triple) = $31,190. Covers the train, 4 hotel nights, 5 breakfasts, 3 lunches and the coach to Calgary. \"Starting\" rate; confirm for August.",
-              "estCost": "31190"
+              "notes": "Before tax: 3 rooms (2 doubles + 1 single): 4 x $6,358 + 1 x $7,458 = $32,890. Covers the train, 4 hotel nights, 5 breakfasts, 3 lunches and the coach to Calgary. \"Starting\" rate; confirm for August.",
+              "estCost": "32890"
             },
             {
               "id": "cra4",
               "time": "Tax",
               "title": "GST 5% on the package",
               "location": "",
-              "notes": "5% of $31,190 = $1,559.50, rounded. Package with tax: $32,750, or $6,550 per person.",
-              "estCost": "1560"
+              "notes": "5% of $32,890 = $1,644.50, rounded. Package with tax: $34,535, or $6,907 per person on average.",
+              "estCost": "1645"
             },
             {
               "id": "cra5",
@@ -1373,6 +1373,17 @@ const SEED_STATE_EN = {
           "notes": "Not priced yet. Buy only once the train is confirmed."
         },
         {
+          "id": "crb4",
+          "type": "hotel",
+          "title": "Vancouver hotel, 2 nights, 3 rooms",
+          "confirmation": "",
+          "date": "2027-08-18",
+          "time": "",
+          "provider": "Suggested: Fairmont Waterfront",
+          "link": "",
+          "notes": "3 rooms: 2 doubles + 1 single. Not priced yet. Enter the nightly total for all 3 rooms on the Stops tab only, so it counts once."
+        },
+        {
           "id": "crb2",
           "type": "train",
           "title": "Rocky Mountaineer package, Vancouver → Calgary",
@@ -1381,8 +1392,55 @@ const SEED_STATE_EN = {
           "time": "",
           "provider": "Key West Travel & Tours",
           "link": "https://keywesttravelandtours.com/rockies-southern-rail-excursion-eastbound/",
-          "notes": "$31,190 + $1,560 GST = $32,750. Cost captured on the Itinerary tab, Day 3.",
+          "notes": "3 rooms: 2 doubles + 1 single. $32,890 + $1,645 GST = $34,535. Cost captured on the Itinerary tab, Day 3.",
           "estCost": "0"
+        },
+        {
+          "id": "crb5",
+          "type": "hotel",
+          "title": "Kamloops hotel, 1 night, 3 rooms",
+          "confirmation": "",
+          "date": "2027-08-20",
+          "time": "",
+          "provider": "Assigned by Rocky Mountaineer",
+          "link": "",
+          "notes": "3 rooms: 2 doubles + 1 single. Included in the package (cost on the Itinerary tab, Day 3).",
+          "estCost": "0"
+        },
+        {
+          "id": "crb6",
+          "type": "hotel",
+          "title": "Lake Louise hotel, 1 night, 3 rooms",
+          "confirmation": "",
+          "date": "2027-08-21",
+          "time": "",
+          "provider": "Lake Louise Inn",
+          "link": "",
+          "notes": "3 rooms: 2 doubles + 1 single. Included in the package (cost on the Itinerary tab, Day 3).",
+          "estCost": "0"
+        },
+        {
+          "id": "crb7",
+          "type": "hotel",
+          "title": "Banff hotel, 2 nights, 3 rooms",
+          "confirmation": "",
+          "date": "2027-08-22",
+          "time": "",
+          "provider": "Aspen Lodge or similar",
+          "link": "",
+          "notes": "3 rooms: 2 doubles + 1 single. Included in the package (cost on the Itinerary tab, Day 3).",
+          "estCost": "0"
+        },
+        {
+          "id": "crb8",
+          "type": "hotel",
+          "title": "Calgary hotel, 1 night, 3 rooms",
+          "confirmation": "",
+          "date": "2027-08-24",
+          "time": "",
+          "provider": "Suggested: Fairmont Palliser",
+          "link": "",
+          "notes": "3 rooms: 2 doubles + 1 single. Not priced yet. Enter the nightly total for all 3 rooms on the Stops tab only, so it counts once."
         },
         {
           "id": "crb3",
@@ -1416,7 +1474,7 @@ const SEED_STATE_EN = {
           "date": "2027-08-18",
           "nights": "2",
           "estNightlyCost": "",
-          "notes": "Suggested: Fairmont Waterfront. Not priced yet."
+          "notes": "3 rooms: 2 doubles + 1 single. Suggested: Fairmont Waterfront. Not priced yet."
         },
         {
           "id": "crw2",
@@ -1424,7 +1482,7 @@ const SEED_STATE_EN = {
           "date": "2027-08-20",
           "nights": "1",
           "estNightlyCost": "0",
-          "notes": "Hotel assigned by Rocky Mountaineer. Included in the package (cost on Day 3)."
+          "notes": "3 rooms: 2 doubles + 1 single. Hotel assigned by Rocky Mountaineer. Included in the package (cost on Day 3)."
         },
         {
           "id": "crw3",
@@ -1432,7 +1490,7 @@ const SEED_STATE_EN = {
           "date": "2027-08-21",
           "nights": "1",
           "estNightlyCost": "0",
-          "notes": "Lake Louise Inn; paid upgrade to Fairmont Chateau Lake Louise available. Included in the package (cost on Day 3)."
+          "notes": "3 rooms: 2 doubles + 1 single. Lake Louise Inn; paid upgrade to Fairmont Chateau Lake Louise available. Included in the package (cost on Day 3)."
         },
         {
           "id": "crw4",
@@ -1440,7 +1498,7 @@ const SEED_STATE_EN = {
           "date": "2027-08-22",
           "nights": "2",
           "estNightlyCost": "0",
-          "notes": "Aspen Lodge or similar. Included in the package (cost on Day 3)."
+          "notes": "3 rooms: 2 doubles + 1 single. Aspen Lodge or similar. Included in the package (cost on Day 3)."
         },
         {
           "id": "crw5",
@@ -1448,7 +1506,7 @@ const SEED_STATE_EN = {
           "date": "2027-08-24",
           "nights": "1",
           "estNightlyCost": "",
-          "notes": "Suggested: Fairmont Palliser. Not priced yet."
+          "notes": "3 rooms: 2 doubles + 1 single. Suggested: Fairmont Palliser. Not priced yet."
         }
       ],
       "driveMinHours": "",
@@ -2903,7 +2961,7 @@ const SEED_STATE_FR = {
       "travelers": "5",
       "departureAirport": "YUL",
       "cabinClass": "premium",
-      "notes": "APERÇU DES PRIX ($ CA, groupe de 5, recherche du 31 décembre 2026)\n\nInscrit dans l'itinéraire : forfait de 5 jours de Vancouver à Calgary (Key West Tours), Rocky Mountaineer GoldLeaf, hôtels standards, 1 chambre double + 1 chambre triple.\n- Forfait : 2 x 6 358 $ + 3 x 6 158 $ = 31 190 $\n- TPS 5 % : 1 560 $\n- Total : 32 750 $, soit 6 550 $ par personne\n\nAUTRES VERSIONS DU MÊME FORFAIT (avant TPS / TPS / total)\n1 chambre double + 1 chambre triple :\n- SilverLeaf, hôtels standards : 25 340 $ / 1 267 $ / 26 607 $\n- GoldLeaf, hôtels standards : 31 190 $ / 1 560 $ / 32 750 $ (inscrit)\n- SilverLeaf, hôtels Fairmont : 35 490 $ / 1 775 $ / 37 265 $\n- GoldLeaf, hôtels Fairmont : 41 340 $ / 2 067 $ / 43 407 $\n2 chambres doubles + 1 chambre simple :\n- SilverLeaf, hôtels standards : 27 040 $ / 1 352 $ / 28 392 $\n- GoldLeaf, hôtels standards : 32 890 $ / 1 645 $ / 34 535 $\n- SilverLeaf, hôtels Fairmont : 40 790 $ / 2 040 $ / 42 830 $\n- GoldLeaf, hôtels Fairmont : 46 640 $ / 2 332 $ / 48 972 $\n\nPour changer de version, modifier les montants du forfait et de la TPS au jour 3 de l'itinéraire.\n\nPAS ENCORE DANS LE TOTAL (prix non établis) : vols, 2 nuits d'hôtel à Vancouver, 1 nuit d'hôtel à Calgary, repas non compris, pourboires hors du train.\n\nÀ VÉRIFIER AVANT DE RÉSERVER : ce sont les tarifs « à partir de » de l'exploitant pour 2027; août pourrait coûter plus cher. La TPS est calculée ici à 5 %, en supposant que les tarifs affichés sont avant taxes. Demander une soumission écrite avec les taxes, le nom des hôtels et les conditions d'annulation.\n\nDATES : le forfait part de Vancouver les 17, 20, 24 et 27 août dans la période du 16 au 31 août. L'itinéraire utilise le 20 août.",
+      "notes": "APERÇU DES PRIX ($ CA, groupe de 5, recherche du 31 décembre 2026)\n\nInscrit dans l'itinéraire : forfait de 5 jours de Vancouver à Calgary (Key West Tours), Rocky Mountaineer GoldLeaf, hôtels standards, 3 chambres : 2 doubles + 1 simple.\n- Forfait : 4 x 6 358 $ (double) + 1 x 7 458 $ (simple) = 32 890 $\n- TPS 5 % : 1 645 $\n- Total : 34 535 $, soit 6 907 $ par personne en moyenne\n- Avec TPS : 6 676 $ par personne en chambre double, 7 831 $ pour la personne en chambre simple\n\nAUTRES VERSIONS DU MÊME FORFAIT (avant TPS / TPS / total)\n1 chambre double + 1 chambre triple :\n- SilverLeaf, hôtels standards : 25 340 $ / 1 267 $ / 26 607 $\n- GoldLeaf, hôtels standards : 31 190 $ / 1 560 $ / 32 750 $\n- SilverLeaf, hôtels Fairmont : 35 490 $ / 1 775 $ / 37 265 $\n- GoldLeaf, hôtels Fairmont : 41 340 $ / 2 067 $ / 43 407 $\n2 chambres doubles + 1 chambre simple :\n- SilverLeaf, hôtels standards : 27 040 $ / 1 352 $ / 28 392 $\n- GoldLeaf, hôtels standards : 32 890 $ / 1 645 $ / 34 535 $ (inscrit)\n- SilverLeaf, hôtels Fairmont : 40 790 $ / 2 040 $ / 42 830 $\n- GoldLeaf, hôtels Fairmont : 46 640 $ / 2 332 $ / 48 972 $\n\nPour changer de version, modifier les montants du forfait et de la TPS au jour 3 de l'itinéraire.\n\nPAS ENCORE DANS LE TOTAL (prix non établis) : vols, 2 nuits d'hôtel à Vancouver, 1 nuit d'hôtel à Calgary, repas non compris, pourboires hors du train.\n\nÀ VÉRIFIER AVANT DE RÉSERVER : ce sont les tarifs « à partir de » de l'exploitant pour 2027; août pourrait coûter plus cher. La TPS est calculée ici à 5 %, en supposant que les tarifs affichés sont avant taxes. Demander une soumission écrite avec les taxes, le nom des hôtels et les conditions d'annulation.\n\nDATES : le forfait part de Vancouver les 17, 20, 24 et 27 août dans la période du 16 au 31 août. L'itinéraire utilise le 20 août.",
       "days": [
         {
           "id": "crd1",
@@ -2943,16 +3001,16 @@ const SEED_STATE_FR = {
               "time": "Coût du forfait",
               "title": "Forfait Rocky Mountaineer GoldLeaf, 5 jours, 5 personnes",
               "location": "Vancouver → Kamloops → Lake Louise → Banff → Calgary",
-              "notes": "Avant taxes : 2 x 6 358 $ (double) + 3 x 6 158 $ (triple) = 31 190 $. Comprend le train, 4 nuits d'hôtel, 5 déjeuners, 3 dîners et l'autocar jusqu'à Calgary. Tarif « à partir de »; à confirmer pour août.",
-              "estCost": "31190"
+              "notes": "Avant taxes : 3 chambres (2 doubles + 1 simple) : 4 x 6 358 $ + 1 x 7 458 $ = 32 890 $. Comprend le train, 4 nuits d'hôtel, 5 déjeuners, 3 dîners et l'autocar jusqu'à Calgary. Tarif « à partir de »; à confirmer pour août.",
+              "estCost": "32890"
             },
             {
               "id": "cra4",
               "time": "Taxe",
               "title": "TPS de 5 % sur le forfait",
               "location": "",
-              "notes": "5 % de 31 190 $ = 1 559,50 $, arrondi. Forfait taxes comprises : 32 750 $, soit 6 550 $ par personne.",
-              "estCost": "1560"
+              "notes": "5 % de 32 890 $ = 1 644,50 $, arrondi. Forfait taxes comprises : 34 535 $, soit 6 907 $ par personne en moyenne.",
+              "estCost": "1645"
             },
             {
               "id": "cra5",
@@ -3047,6 +3105,17 @@ const SEED_STATE_FR = {
           "notes": "Prix pas encore établi. Acheter seulement une fois le train confirmé."
         },
         {
+          "id": "crb4",
+          "type": "hotel",
+          "title": "Hôtel à Vancouver, 2 nuits, 3 chambres",
+          "confirmation": "",
+          "date": "2027-08-18",
+          "time": "",
+          "provider": "Suggestion : Fairmont Waterfront",
+          "link": "",
+          "notes": "3 chambres : 2 doubles + 1 simple. Prix pas encore établi. Inscrire le total par nuit des 3 chambres dans l'onglet Étapes seulement, pour le compter une seule fois."
+        },
+        {
           "id": "crb2",
           "type": "train",
           "title": "Forfait Rocky Mountaineer, Vancouver → Calgary",
@@ -3055,8 +3124,55 @@ const SEED_STATE_FR = {
           "time": "",
           "provider": "Key West Travel & Tours",
           "link": "https://keywesttravelandtours.com/rockies-southern-rail-excursion-eastbound/",
-          "notes": "31 190 $ + 1 560 $ de TPS = 32 750 $. Coût inscrit dans l'onglet Itinéraire, jour 3.",
+          "notes": "3 chambres : 2 doubles + 1 simple. 32 890 $ + 1 645 $ de TPS = 34 535 $. Coût inscrit dans l'onglet Itinéraire, jour 3.",
           "estCost": "0"
+        },
+        {
+          "id": "crb5",
+          "type": "hotel",
+          "title": "Hôtel à Kamloops, 1 nuit, 3 chambres",
+          "confirmation": "",
+          "date": "2027-08-20",
+          "time": "",
+          "provider": "Attribué par Rocky Mountaineer",
+          "link": "",
+          "notes": "3 chambres : 2 doubles + 1 simple. Compris dans le forfait (coût dans l'onglet Itinéraire, jour 3).",
+          "estCost": "0"
+        },
+        {
+          "id": "crb6",
+          "type": "hotel",
+          "title": "Hôtel à Lake Louise, 1 nuit, 3 chambres",
+          "confirmation": "",
+          "date": "2027-08-21",
+          "time": "",
+          "provider": "Lake Louise Inn",
+          "link": "",
+          "notes": "3 chambres : 2 doubles + 1 simple. Compris dans le forfait (coût dans l'onglet Itinéraire, jour 3).",
+          "estCost": "0"
+        },
+        {
+          "id": "crb7",
+          "type": "hotel",
+          "title": "Hôtel à Banff, 2 nuits, 3 chambres",
+          "confirmation": "",
+          "date": "2027-08-22",
+          "time": "",
+          "provider": "Aspen Lodge ou semblable",
+          "link": "",
+          "notes": "3 chambres : 2 doubles + 1 simple. Compris dans le forfait (coût dans l'onglet Itinéraire, jour 3).",
+          "estCost": "0"
+        },
+        {
+          "id": "crb8",
+          "type": "hotel",
+          "title": "Hôtel à Calgary, 1 nuit, 3 chambres",
+          "confirmation": "",
+          "date": "2027-08-24",
+          "time": "",
+          "provider": "Suggestion : Fairmont Palliser",
+          "link": "",
+          "notes": "3 chambres : 2 doubles + 1 simple. Prix pas encore établi. Inscrire le total par nuit des 3 chambres dans l'onglet Étapes seulement, pour le compter une seule fois."
         },
         {
           "id": "crb3",
@@ -3090,7 +3206,7 @@ const SEED_STATE_FR = {
           "date": "2027-08-18",
           "nights": "2",
           "estNightlyCost": "",
-          "notes": "Suggestion : Fairmont Waterfront. Prix pas encore établi."
+          "notes": "3 chambres : 2 doubles + 1 simple. Suggestion : Fairmont Waterfront. Prix pas encore établi."
         },
         {
           "id": "crw2",
@@ -3098,7 +3214,7 @@ const SEED_STATE_FR = {
           "date": "2027-08-20",
           "nights": "1",
           "estNightlyCost": "0",
-          "notes": "Hôtel attribué par Rocky Mountaineer. Compris dans le forfait (coût au jour 3)."
+          "notes": "3 chambres : 2 doubles + 1 simple. Hôtel attribué par Rocky Mountaineer. Compris dans le forfait (coût au jour 3)."
         },
         {
           "id": "crw3",
@@ -3106,7 +3222,7 @@ const SEED_STATE_FR = {
           "date": "2027-08-21",
           "nights": "1",
           "estNightlyCost": "0",
-          "notes": "Lake Louise Inn; surclassement payant possible au Fairmont Chateau Lake Louise. Compris dans le forfait (coût au jour 3)."
+          "notes": "3 chambres : 2 doubles + 1 simple. Lake Louise Inn; surclassement payant possible au Fairmont Chateau Lake Louise. Compris dans le forfait (coût au jour 3)."
         },
         {
           "id": "crw4",
@@ -3114,7 +3230,7 @@ const SEED_STATE_FR = {
           "date": "2027-08-22",
           "nights": "2",
           "estNightlyCost": "0",
-          "notes": "Aspen Lodge ou semblable. Compris dans le forfait (coût au jour 3)."
+          "notes": "3 chambres : 2 doubles + 1 simple. Aspen Lodge ou semblable. Compris dans le forfait (coût au jour 3)."
         },
         {
           "id": "crw5",
@@ -3122,7 +3238,7 @@ const SEED_STATE_FR = {
           "date": "2027-08-24",
           "nights": "1",
           "estNightlyCost": "",
-          "notes": "Suggestion : Fairmont Palliser. Prix pas encore établi."
+          "notes": "3 chambres : 2 doubles + 1 simple. Suggestion : Fairmont Palliser. Prix pas encore établi."
         }
       ],
       "driveMinHours": "",
