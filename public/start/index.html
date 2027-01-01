@@ -3518,85 +3518,160 @@
     return d.getUTCFullYear() + "-" + String(d.getUTCMonth()+1).padStart(2,"0") + "-" + String(d.getUTCDate()).padStart(2,"0");
   }
 
-  // GIBS layers tried in order for each date. VIIRS returned HTTP 503 for every tile on
-  // 2026-11-09 (layer-specific outage; MODIS Terra/Aqua on the same server were fine), which
-  // left the globe with no continents — so fall through to the MODIS true-color layers.
-  var EARTH_LAYERS = ["VIIRS_SNPP_CorrectedReflectance_TrueColor", "MODIS_Terra_CorrectedReflectance_TrueColor", "MODIS_Aqua_CorrectedReflectance_TrueColor"];
+  // Satellites tried in order for each date. NOAA-21 and NOAA-20 carry VIIRS, whose daily swaths
+  // overlap, so a finished day has no gaps. Suomi-NPP and MODIS Terra were returning nothing at
+  // all on 2026-12-31, and MODIS Aqua alone always leaves black wedges between its passes — so
+  // those three are only backups.
+  var EARTH_LAYERS = ["VIIRS_NOAA21_CorrectedReflectance_TrueColor", "VIIRS_NOAA20_CorrectedReflectance_TrueColor"];
+  var EARTH_BACKUP_LAYERS = ["VIIRS_SNPP_CorrectedReflectance_TrueColor", "MODIS_Aqua_CorrectedReflectance_TrueColor", "MODIS_Terra_CorrectedReflectance_TrueColor"];
 
-  async function loadEarthMosaicForDate(dateStr, layer){
-    var grid = EARTH_TILE_MATRIX[EARTH_TILE_ZOOM];
-    var cols = grid.cols, rows = grid.rows, tileSize = 512;
-    var w = cols * tileSize, h = rows * tileSize;
+  // Fetches one layer's tiles and returns its pixels, or null if nothing loaded. At this zoom a
+  // pixel is 0.140625 degrees, so the world is 2560 x 1280: the bottom 256px of the third tile row
+  // is padding, not Earth. Using the full 1536px height as 180 degrees of latitude shifted every
+  // continent and left the far south black — keep the canvas at the real 2:1 size.
+  async function loadEarthPixels(urlPrefix){
+    var grid = EARTH_TILE_MATRIX[EARTH_TILE_ZOOM], tileSize = 512;
+    var w = grid.cols * tileSize, h = w / 2;
     var offCanvas = document.createElement("canvas");
     offCanvas.width = w; offCanvas.height = h;
-    var offCtx = offCanvas.getContext("2d");
+    var offCtx = offCanvas.getContext("2d", { willReadFrequently: true });
 
     function loadTile(row, col){
       return new Promise(function(resolve){
         var img = new Image();
+        var timer = setTimeout(function(){ resolve(false); }, 20000);
         img.crossOrigin = "anonymous";
-        img.onload = function(){ offCtx.drawImage(img, col * tileSize, row * tileSize); resolve(true); };
-        img.onerror = function(){ resolve(false); }; // e.g. a tile GIBS hasn't backfilled yet — leave transparent
-        img.src = "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/" + layer + "/default/"
-          + dateStr + "/250m/" + EARTH_TILE_ZOOM + "/" + row + "/" + col + ".jpg";
+        img.onload = function(){ clearTimeout(timer); offCtx.drawImage(img, col * tileSize, row * tileSize); resolve(true); };
+        img.onerror = function(){ clearTimeout(timer); resolve(false); }; // stays black, so it is filled from an older pass
+        img.src = urlPrefix + "/" + EARTH_TILE_ZOOM + "/" + row + "/" + col + ".jpg";
       });
     }
 
     var loads = [];
-    for(var row = 0; row < rows; row++){
-      for(var col = 0; col < cols; col++){
-        loads.push(loadTile(row, col));
-      }
+    for(var row = 0; row < grid.rows; row++){
+      for(var col = 0; col < grid.cols; col++) loads.push(loadTile(row, col));
     }
     var results = await Promise.all(loads);
-    // require near-complete coverage, not just "some tile worked" — today's composite is often
-    // still mid-assembly (GIBS backfills through the day) and a half-empty mosaic would show as
-    // black holes in the globe. A stray dropped tile here or there is fine; a mosaic that's
-    // mostly missing is not "loaded", it's still baking — fall back to an earlier date instead.
-    var okCount = results.filter(Boolean).length;
-    if(okCount < results.length * 0.9) return false;
-
-    // GIBS can return a fully-successful HTTP 200 for a tile that is really just an empty/
-    // no-data placeholder (solid black) — this happens for "today" specifically, early in the
-    // UTC day before enough real satellite passes have landed in the "best" composite yet. The
-    // per-tile load-succeeded check above doesn't catch this (the placeholder loads fine, it's
-    // just content-empty), so a mostly-black "success" used to get accepted as today's mosaic
-    // and the real, fully-backfilled imagery from a day or two back was never tried. Measured
-    // against the real endpoint (2026-09-21): a fully-backfilled day's mosaic consistently came
-    // back ~70% lit (a full 5-tile-wide equirectangular mosaic spans all 360° of longitude, so
-    // it always includes whichever half of the globe is currently lit, plus night/pole regions
-    // that are legitimately dark even when complete); an in-progress "today" mosaic came back
-    // at ~29% lit — a wide, reliable gap. Sample a sparse grid of pixels across the assembled
-    // mosaic and require at least half of them to be lit; otherwise treat this date as not
-    // actually ready yet and let the caller fall back a day, same as an outright tile failure.
-    var imgData = offCtx.getImageData(0, 0, w, h);
-    var buf = imgData.data;
-    var litSampled = 0, litCount = 0;
-    for(var bp = 0; bp < buf.length; bp += 4 * 211){
-      litSampled++;
-      if(buf[bp] > 12 || buf[bp + 1] > 12 || buf[bp + 2] > 12) litCount++;
-    }
-    if(litSampled > 0 && (litCount / litSampled) < 0.5) return false;
-
-    EARTH.canvas = offCanvas;
-    EARTH.data = imgData;
-    EARTH.w = w; EARTH.h = h;
-    EARTH.loaded = true;
-    EARTH.dateUsed = dateStr;
-    return true;
+    return results.some(Boolean) ? offCtx.getImageData(0, 0, w, h) : null;
   }
 
-  // Today's composite can still be mid-assembly (GIBS "best" lags UTC by a few hours), so step
-  // back a day at a time rather than ever leaving the globe blank while it catches up.
-  async function loadEarthMosaic(){
-    try{
-      var now = new Date();
-      for(var back = 0; back <= 4; back++){
-        var d = new Date(now.getTime() - back * 86400000);
-        for(var li = 0; li < EARTH_LAYERS.length; li++){
-          if(await loadEarthMosaicForDate(ymd(d), EARTH_LAYERS[li])) return;
+  // Paints `src` underneath what is already in `acc`, only where acc still has room. Black in a
+  // satellite layer means "no pass here yet" (GIBS serves it as a normal 200 image), so those
+  // areas get weight 0, easing up to 1 over a few cells so the joins between passes don't show.
+  // acc.room is the share of each pixel still unfilled.
+  var EARTH_CELL = 4;
+  function addEarthPixels(acc, src, isBase){
+    var w = acc.w, h = acc.h, cw = w / EARTH_CELL, ch = h / EARTH_CELL, s = src.data;
+    var weight = new Float32Array(cw * ch).fill(1);
+    if(!isBase){
+      var valid = new Uint8Array(cw * ch).fill(1);
+      for(var y = 0, p = 0; y < h; y++){
+        var rowStart = ((y / EARTH_CELL) | 0) * cw;
+        for(var x = 0; x < w; x++, p += 4){
+          if(s[p] <= 12 && s[p + 1] <= 12 && s[p + 2] <= 12) valid[rowStart + ((x / EARTH_CELL) | 0)] = 0;
         }
       }
+      var R = 3;
+      for(var cy = 0; cy < ch; cy++){
+        for(var cx = 0; cx < cw; cx++){
+          var i = cy * cw + cx;
+          if(!valid[i]){ weight[i] = 0; continue; }
+          var sum = 0;
+          for(var dy = -R; dy <= R; dy++){
+            var yy = Math.max(0, Math.min(ch - 1, cy + dy)) * cw;
+            for(var dx = -R; dx <= R; dx++) sum += valid[yy + (cx + dx + cw) % cw];
+          }
+          weight[i] = Math.max(0, Math.min(1, (sum / ((2 * R + 1) * (2 * R + 1)) - 0.5) * 2.2));
+        }
+      }
+    }
+    for(var y2 = 0, k = 0; y2 < h; y2++){
+      var rs = ((y2 / EARTH_CELL) | 0) * cw;
+      for(var x2 = 0; x2 < w; x2++, k++){
+        var take = acc.room[k] * weight[rs + ((x2 / EARTH_CELL) | 0)];
+        if(take <= 0) continue;
+        acc.rgb[k * 3] += s[k * 4] * take;
+        acc.rgb[k * 3 + 1] += s[k * 4 + 1] * take;
+        acc.rgb[k * 3 + 2] += s[k * 4 + 2] * take;
+        acc.room[k] -= take;
+      }
+    }
+  }
+
+  // Share still unfilled between 50S and 50N. The winter pole gets no sunlight at all, so it can
+  // never fill from a photo and must not keep the loader fetching older days.
+  function earthUnfilled(acc){
+    var n = 0, sum = 0;
+    for(var y = Math.round(acc.h * 40 / 180); y < acc.h * 140 / 180; y += 4){
+      for(var x = 0; x < acc.w; x += 4){ sum += acc.room[y * acc.w + x]; n++; }
+    }
+    return sum / n;
+  }
+
+  // At the edge of polar night the photo stops dead; ease it into the map over about 5 degrees.
+  function softenPolarEdge(acc, base, room){
+    var w = acc.w, h = acc.h, FADE = 40;
+    for(var x = 0; x < w; x++){
+      for(var pole = 0; pole < 2; pole++){
+        var y = pole ? h - 1 : 0, step = pole ? -1 : 1, edge = 0;
+        while(edge < h / 2 && room[(y + step * edge) * w + x] > 0.5) edge++;
+        if(edge < 8 || edge >= h / 2) continue;
+        for(var d = 0; d < FADE; d++){
+          var k = (y + step * (edge + d)) * w + x, t = 1 - d / FADE;
+          t = t * t * (3 - 2 * t);
+          for(var c = 0; c < 3; c++) acc.rgb[k * 3 + c] += (base.data[k * 4 + c] - acc.rgb[k * 3 + c]) * t;
+        }
+      }
+    }
+  }
+
+  function showEarth(acc, base){
+    if(base){
+      var photoRoom = acc.room.slice(); // where the photo ended, before the map fills it
+      addEarthPixels(acc, base, true);
+      softenPolarEdge(acc, base, photoRoom);
+    }
+    var img = new ImageData(acc.w, acc.h);
+    for(var k = 0; k < acc.room.length; k++){
+      img.data[k * 4] = acc.rgb[k * 3];
+      img.data[k * 4 + 1] = acc.rgb[k * 3 + 1];
+      img.data[k * 4 + 2] = acc.rgb[k * 3 + 2];
+      img.data[k * 4 + 3] = 255;
+    }
+    EARTH.data = img;
+    EARTH.w = acc.w; EARTH.h = acc.h;
+    EARTH.loaded = true;
+  }
+
+  function newEarthAcc(){
+    var w = EARTH_TILE_MATRIX[EARTH_TILE_ZOOM].cols * 512, h = w / 2;
+    return { w: w, h: h, rgb: new Float32Array(w * h * 3), room: new Float32Array(w * h).fill(1) };
+  }
+
+  // Newest passes on top, each earlier pass showing only where nothing newer exists yet, and
+  // NASA's cloud-free Blue Marble map beneath it all for places with no photo (polar night).
+  async function loadEarthMosaic(){
+    try{
+      var root = "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/";
+      var base = await loadEarthPixels(root + "BlueMarble_ShadedRelief_Bathymetry/default/500m");
+      if(base && !EARTH.loaded) showEarth(newEarthAcc(), base); // continents straight away
+
+      var acc = newEarthAcc(), now = Date.now(), newest = null;
+      var groups = [EARTH_LAYERS, EARTH_BACKUP_LAYERS];
+      for(var g = 0; g < groups.length && earthUnfilled(acc) > 0.005; g++){
+        for(var back = 0; back <= 3 && earthUnfilled(acc) > 0.005; back++){
+          var dateStr = ymd(new Date(now - back * 86400000));
+          for(var li = 0; li < groups[g].length && earthUnfilled(acc) > 0.005; li++){
+            var px = await loadEarthPixels(root + groups[g][li] + "/default/" + dateStr + "/250m");
+            if(!px) continue;
+            addEarthPixels(acc, px, false);
+            newest = newest || dateStr;
+          }
+        }
+      }
+      if(!newest) return; // no satellite reachable — keep the picture we already had
+      showEarth(acc, base);
+      EARTH.dateUsed = newest;
     }catch(err){
       // keep showing whatever mosaic (or the gradient fallback) we already had
     }
